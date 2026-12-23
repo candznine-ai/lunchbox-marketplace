@@ -111,7 +111,7 @@ export default function AdminPanel({
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+    <main className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-10 space-y-6">
       {/* Studio Header with Authentic Lunchbox Logo */}
       <div className="washi-card rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-5">

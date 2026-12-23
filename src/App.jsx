@@ -274,10 +274,10 @@ export default function App() {
             heavyCount={heavyAll.length}
           />
 
-          {/* Main Two-Part Marketplace */}
+          {/* Main Two-Part Liquid Full-Width Marketplace */}
           <main
             ref={menuRef}
-            className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16"
+            className="flex-1 w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-10 sm:py-14 space-y-16"
           >
             {/* Active Section Filter Bar (especially useful on mobile or when zoomed into one part) */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E8E2D6]">
@@ -372,7 +372,7 @@ export default function App() {
                     Aucun article Ready To Go ne correspond à votre recherche.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5">
                     {readyItems.map((item, idx) => (
                       <Reveal key={item.id} delay={(idx % 4) * 65} y={28}>
                         <ProductCard
@@ -400,7 +400,7 @@ export default function App() {
                   zoom={0.16}
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#120D0A]/85 via-[#120D0A]/45 to-[#120D0A]/80" />
-                <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center gap-3">
+                <div className="relative h-full w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col justify-center items-center text-center gap-3">
                   <Reveal y={20}>
                     <img
                       src="./images/lunchbox-logo-light.png"
@@ -486,7 +486,7 @@ export default function App() {
                     Aucun plat préparé ne correspond à votre recherche.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5">
                     {heavyItems.map((item, idx) => (
                       <Reveal key={item.id} delay={(idx % 4) * 65} y={28}>
                         <ProductCard
@@ -514,7 +514,7 @@ export default function App() {
               zoom={0.16}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#14100D] via-[#14100D]/60 to-[#14100D]/45" />
-            <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center gap-4">
+            <div className="relative h-full w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center justify-center text-center gap-4">
               <Reveal y={22}>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE135] text-[#171310] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">
                   Livraison {settings.estimatedDelivery} • Prêt à déguster
@@ -539,7 +539,7 @@ export default function App() {
 
           {/* Footer with Authentic Lunchbox Logo */}
           <footer className="bg-[#14100D] text-[#FAF8F4] border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-center gap-5">
                 <img
                   src="./images/lunchbox-logo-light.png"

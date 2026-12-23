@@ -25,9 +25,9 @@ export default function HeroSection({
         <div className="absolute inset-0 bg-gradient-to-t from-[#120D0A] via-transparent to-[#120D0A]/40" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 sm:pb-16">
+      <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 pt-10 pb-12 sm:pt-16 sm:pb-16">
         {/* Top Hero Content */}
-        <Reveal y={22} className="max-w-2xl space-y-4 sm:space-y-5">
+        <Reveal y={22} className="max-w-3xl space-y-4 sm:space-y-5">
           {/* Authentic Transparent Brand Logo + Kitchen Badge */}
           <div className="flex flex-wrap items-center gap-4">
             <img
@@ -80,7 +80,7 @@ export default function HeroSection({
         </Reveal>
 
         {/* Two-Part Visual Food Selector Cards */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
           {/* PART 01: READY TO GO */}
           <Reveal delay={90} y={24}>
           <button
