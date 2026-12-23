@@ -37,7 +37,8 @@ function loadFromStorage(key, fallback) {
 
 export default function App() {
   const [view, setView] = useState('store'); // 'store' | 'admin'
-  const [theme, setTheme] = useState(() => loadFromStorage(STORAGE_KEYS.theme, 'light'));
+  // Always land in Dark Mode on every visit, while keeping the Bright Mode toggle available during the session
+  const [theme, setTheme] = useState('dark');
   const [items, setItems] = useState(() => loadFromStorage(STORAGE_KEYS.items, INITIAL_MENU_ITEMS));
   const [settings, setSettings] = useState(() =>
     loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
@@ -62,9 +63,6 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    try {
-      localStorage.setItem(STORAGE_KEYS.theme, JSON.stringify(theme));
-    } catch {}
   }, [theme]);
 
   useEffect(() => {
