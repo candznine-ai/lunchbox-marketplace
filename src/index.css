@@ -2,8 +2,8 @@
 
 @layer base {
   :root {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   }
 
   html {
@@ -26,6 +26,7 @@
 
   .font-serif-display {
     font-family: var(--font-serif);
+    letter-spacing: -0.025em;
   }
 }
 
