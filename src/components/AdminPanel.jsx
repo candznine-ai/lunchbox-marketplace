@@ -116,7 +116,7 @@ export default function AdminPanel({
       <div className="washi-card rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-5">
           <img
-            src={theme === 'dark' ? '/images/lunchbox-logo-light.png' : '/images/lunchbox-logo-dark.png'}
+            src={theme === 'dark' ? './images/lunchbox-logo-light.png' : './images/lunchbox-logo-dark.png'}
             alt={settings.restaurantName}
             className="h-14 w-auto object-contain shrink-0"
           />
@@ -287,7 +287,7 @@ export default function AdminPanel({
                 >
                   <div className="relative w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-[#F3EFE6]">
                     <img
-                      src={item.image || '/images/lunchbox-rice.jpg'}
+                      src={item.image || './images/lunchbox-rice.jpg'}
                       alt={item.name}
                       className="w-full h-full object-cover"
                     />

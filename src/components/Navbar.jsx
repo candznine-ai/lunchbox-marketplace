@@ -28,7 +28,7 @@ export default function Navbar({
           className="flex items-center gap-3 text-left group cursor-pointer shrink-0"
         >
           <img
-            src="/images/lunchbox-logo-light.png"
+            src="./images/lunchbox-logo-light.png"
             alt={settings.restaurantName}
             className="h-9 sm:h-12 w-auto object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
           />

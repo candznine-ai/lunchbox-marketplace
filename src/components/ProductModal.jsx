@@ -44,7 +44,7 @@ export default function ProductModal({ item, currency, onClose, onAddToCart }) {
         {/* Top Photo */}
         <div className="relative h-64 sm:h-72 bg-[#F3EFE6]">
           <img
-            src={item.image || '/images/lunchbox-rice.jpg'}
+            src={item.image || './images/lunchbox-rice.jpg'}
             alt={item.name}
             className="w-full h-full object-cover"
           />

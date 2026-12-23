@@ -18,7 +18,7 @@ export default function ProductCard({ item, currency, onInspect, onQuickAdd, car
         className="relative aspect-[16/11] overflow-hidden bg-[#1C1612] cursor-pointer"
       >
         <img
-          src={item.image || '/images/lunchbox-rice.jpg'}
+          src={item.image || './images/lunchbox-rice.jpg'}
           alt={item.name}
           className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
           loading="lazy"

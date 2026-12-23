@@ -316,7 +316,7 @@ export default function App() {
                 <Reveal y={28}>
                   <div className="relative rounded-3xl overflow-hidden bg-[#171310] text-white shadow-lg">
                     <ParallaxImage
-                      src="/images/corndog-meatbox.jpg"
+                      src="./images/corndog-meatbox.jpg"
                       alt="Ready To Go Counter"
                       className="opacity-65"
                       speed={0.32}
@@ -336,7 +336,7 @@ export default function App() {
                         </p>
                       </div>
                       <img
-                        src="/images/lunchbox-logo-light.png"
+                        src="./images/lunchbox-logo-light.png"
                         alt="Lunch Box Ready To Go"
                         className="h-10 sm:h-12 w-auto object-contain self-start md:self-end shrink-0 opacity-90 drop-shadow-md"
                       />
@@ -395,7 +395,7 @@ export default function App() {
             {showReady && showHeavy && (
               <div className="relative left-1/2 right-1/2 -mx-[50vw] w-screen h-64 sm:h-80 overflow-hidden bg-[#120D0A] border-y border-white/10">
                 <ParallaxImage
-                  src="/images/hero-wok-grill.jpg"
+                  src="./images/hero-wok-grill.jpg"
                   alt="Sizzling Wok Fire & Charcoal Grill"
                   className="opacity-80"
                   speed={0.42}
@@ -405,7 +405,7 @@ export default function App() {
                 <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center gap-3">
                   <Reveal y={20}>
                     <img
-                      src="/images/lunchbox-logo-light.png"
+                      src="./images/lunchbox-logo-light.png"
                       alt={settings.restaurantName}
                       className="h-10 sm:h-12 w-auto object-contain mx-auto mb-2 drop-shadow-lg"
                     />
@@ -430,7 +430,7 @@ export default function App() {
                 <Reveal y={28}>
                   <div className="relative rounded-3xl overflow-hidden bg-[#171310] text-white shadow-lg">
                     <ParallaxImage
-                      src="/images/banner-heavy-food.jpg"
+                      src="./images/banner-heavy-food.jpg"
                       alt="Heavy Food Wok & Charcoal Grill"
                       className="opacity-70"
                       speed={0.32}
@@ -450,7 +450,7 @@ export default function App() {
                         </p>
                       </div>
                       <img
-                        src="/images/lunchbox-logo-light.png"
+                        src="./images/lunchbox-logo-light.png"
                         alt="Lunch Box Kitchen"
                         className="h-10 sm:h-12 w-auto object-contain self-start md:self-end shrink-0 opacity-90 drop-shadow-md"
                       />
@@ -509,7 +509,7 @@ export default function App() {
           {/* FULL-BLEED CLOSING SCROLL BANNER — WHATSAPP ORDER CALLOUT */}
           <section className="relative w-full h-72 sm:h-88 overflow-hidden bg-[#120D0A] border-t border-white/10 mt-6">
             <ParallaxImage
-              src="/images/banner-heavy-food.jpg"
+              src="./images/banner-heavy-food.jpg"
               alt="Steaming Lunchbox Bowls & Grill"
               className="opacity-75"
               speed={0.4}
@@ -544,7 +544,7 @@ export default function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-center gap-5">
                 <img
-                  src="/images/lunchbox-logo-light.png"
+                  src="./images/lunchbox-logo-light.png"
                   alt={settings.restaurantName}
                   className="h-16 w-auto object-contain shrink-0"
                 />

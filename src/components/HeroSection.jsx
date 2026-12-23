@@ -16,7 +16,7 @@ export default function HeroSection({
       {/* Full-Bleed Sizzling Asian Wok Fire & Charcoal Grill Background with Smooth Parallax */}
       <div className="absolute inset-0">
         <ParallaxImage
-          src="/images/hero-wok-grill.jpg"
+          src="./images/hero-wok-grill.jpg"
           alt="Sizzling Asian Wok & Charcoal Grill"
           speed={0.22}
         />
@@ -31,7 +31,7 @@ export default function HeroSection({
           {/* Authentic Transparent Brand Logo + Kitchen Badge */}
           <div className="flex flex-wrap items-center gap-4">
             <img
-              src="/images/lunchbox-logo-light.png"
+              src="./images/lunchbox-logo-light.png"
               alt={settings.restaurantName}
               className="h-16 sm:h-20 w-auto object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.6)]"
             />
@@ -94,7 +94,7 @@ export default function HeroSection({
             <div className="flex items-stretch">
               <div className="w-26 sm:w-40 shrink-0 relative overflow-hidden">
                 <img
-                  src="/images/corndog-meatbox.jpg"
+                  src="./images/corndog-meatbox.jpg"
                   alt="Ready To Go"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
@@ -140,7 +140,7 @@ export default function HeroSection({
             <div className="flex items-stretch">
               <div className="w-26 sm:w-40 shrink-0 relative overflow-hidden">
                 <img
-                  src="/images/banner-heavy-food.jpg"
+                  src="./images/banner-heavy-food.jpg"
                   alt="Heavy Food Grill & Wok"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />

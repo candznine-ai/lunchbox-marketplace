@@ -143,7 +143,7 @@ export default function CartDrawer({
         <div className="px-6 py-4 bg-[#171310] text-white border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
             <img
-              src="/images/lunchbox-logo-light.png"
+              src="./images/lunchbox-logo-light.png"
               alt={settings.restaurantName}
               className="h-10 w-auto object-contain shrink-0"
             />
@@ -261,7 +261,7 @@ export default function CartDrawer({
                     className="p-3.5 rounded-2xl bg-white border border-[#E8E2D6] flex gap-3.5"
                   >
                     <img
-                      src={item.image || '/images/lunchbox-rice.jpg'}
+                      src={item.image || './images/lunchbox-rice.jpg'}
                       alt={item.name}
                       className="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#F3EFE6]"
                     />

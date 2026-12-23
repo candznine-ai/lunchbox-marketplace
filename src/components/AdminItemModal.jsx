@@ -22,7 +22,7 @@ const EMPTY_ITEM = {
   description: '',
   contains: [],
   allergens: [],
-  image: '/images/lunchbox-rice.jpg',
+  image: './images/lunchbox-rice.jpg',
   status: 'draft',
   featured: false,
   badge: '',
@@ -271,7 +271,7 @@ export default function AdminItemModal({
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
               <div className="sm:col-span-4 aspect-[4/3] rounded-xl overflow-hidden border border-[#E8E2D6] bg-[#F3EFE6]">
                 <img
-                  src={form.image || '/images/lunchbox-rice.jpg'}
+                  src={form.image || './images/lunchbox-rice.jpg'}
                   alt="Aperçu"
                   className="w-full h-full object-cover"
                 />
