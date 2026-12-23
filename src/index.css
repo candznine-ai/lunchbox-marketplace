@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FBF8F3;
+    color: #171310;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #110E0C;
+    color: #F8F4EE;
+  }
+
+  .font-serif-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Warm, appetizing modern Asian culinary cards */
+.washi-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE2D5;
+  box-shadow: 0 4px 16px rgba(23, 19, 16, 0.045);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.washi-card-hover:hover {
+  transform: translateY(-5px);
+  border-color: #D9C9B2;
+  box-shadow: 0 20px 42px -12px rgba(23, 19, 16, 0.16);
+}
+
+/* =========================================================
+   LUXURY SMOKY DARK MODE THEME (html.dark)
+   ========================================================= */
+html.dark .washi-card {
+  background-color: #1B1613;
+  border-color: #2E2621;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .washi-card-hover:hover {
+  border-color: #4A3D34;
+  box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .theme-surface {
+  background-color: #110E0C;
+  color: #F8F4EE;
+}
+
+/* Automatic Dark Mode adaptation for cards, modals, drawers & inputs */
+html.dark .bg-\[\#FBF8F3\],
+html.dark .bg-\[\#FAF8F4\],
+html.dark .bg-\[\#FAF7F2\] {
+  background-color: #110E0C !important;
+}
+
+html.dark .bg-white {
+  background-color: #1B1613 !important;
+}
+
+html.dark .bg-\[\#F3EFE6\] {
+  background-color: #251E1A !important;
+}
+
+html.dark .text-\[\#171310\],
+html.dark .text-\[\#1C1917\] {
+  color: #F8F4EE !important;
+}
+
+html.dark .text-\[\#57534E\] {
+  color: #C7BEB4 !important;
+}
+
+html.dark .text-\[\#78716C\],
+html.dark .text-\[\#A8A29E\] {
+  color: #9B9187 !important;
+}
+
+html.dark .border-\[\#EAE2D5\],
+html.dark .border-\[\#E8E2D6\],
+html.dark .border-\[\#DED7C9\],
+html.dark .border-\[\#F0E9DC\],
+html.dark .border-\[\#F0EBE1\],
+html.dark .border-\[\#C8C0B2\] {
+  border-color: #2E2621 !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #F8F4EE;
+}
+
+/* Keep explicit bright buttons & yellow/red accents crisp in dark mode */
+html.dark .keep-dark-ink,
+html.dark .bg-\[\#FFE135\] {
+  color: #171310 !important;
+}
+
+/* Silky Award-Style Scroll Reveal Choreography */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 26px), 0) scale(0.975);
+  filter: blur(4px);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
