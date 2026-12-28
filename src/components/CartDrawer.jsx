@@ -13,6 +13,7 @@ import {
   Send,
 } from 'lucide-react';
 import { formatPrice, buildOrderMessage, getWhatsAppUrl } from '../utils/format';
+import { detectDevice } from '../utils/analytics';
 
 export default function CartDrawer({
   isOpen,
@@ -70,6 +71,7 @@ export default function CartDrawer({
       createdAt: new Date().toISOString(),
       channel,
       orderType,
+      device: detectDevice(),
       items: cart,
       subtotal,
       deliveryFee,

@@ -10,6 +10,7 @@ import {
 import { SECTIONS, CATEGORIES, INITIAL_MENU_ITEMS, DEFAULT_SETTINGS } from './data/initialData';
 import { INITIAL_STANDBY_MENU } from './data/standbyMenuData';
 import { formatPrice } from './utils/format';
+import { recordVisit } from './utils/analytics';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ProductCard from './components/ProductCard';
@@ -59,6 +60,18 @@ export default function App() {
   const [toast, setToast] = useState('');
 
   const menuRef = useRef(null);
+
+  useEffect(() => {
+    const label =
+      view === 'standby'
+        ? 'Standby Menu'
+        : activeSection === 'ready-to-go'
+        ? 'Ready To Go'
+        : activeSection === 'heavy-food'
+        ? 'Heavy Food'
+        : 'Toute la Carte';
+    recordVisit(label);
+  }, [view, activeSection]);
 
   useEffect(() => {
     const root = document.documentElement;
