@@ -26,7 +26,7 @@ const STORAGE_KEYS = {
   orders: 'lunchbox_orders_v2',
   cart: 'lunchbox_cart_v2',
   theme: 'lunchbox_theme_v1',
-  standby: 'lunchbox_standby_menu_v1',
+  standby: 'lunchbox_standby_menu_v2',
 };
 
 function loadFromStorage(key, fallback) {
