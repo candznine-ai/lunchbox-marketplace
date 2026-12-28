@@ -8,144 +8,157 @@ import {
   Printer,
   Flame,
   Sparkles,
+  ArrowUpRight,
 } from 'lucide-react';
 
-const ACCENT_STYLES = {
-  yellow: { bg: '#FFE11A', text: '#111111', glow: 'rgba(255,225,26,0.22)' },
-  purple: { bg: '#7C3AED', text: '#FFFFFF', glow: 'rgba(124,58,237,0.28)' },
-  crimson: { bg: '#E1381F', text: '#FFFFFF', glow: 'rgba(225,56,31,0.28)' },
-  emerald: { bg: '#10B981', text: '#0B130E', glow: 'rgba(16,185,129,0.25)' },
+const ACCENT_PALETTE = {
+  yellow: {
+    pill: '#FFE135',
+    pillText: '#14100D',
+    glow: 'rgba(255, 225, 53, 0.24)',
+    border: 'rgba(255, 225, 53, 0.55)',
+    line: '#FFE135',
+  },
+  purple: {
+    pill: '#A78BFA',
+    pillText: '#140E21',
+    glow: 'rgba(167, 139, 250, 0.26)',
+    border: 'rgba(167, 139, 250, 0.58)',
+    line: '#A78BFA',
+  },
+  crimson: {
+    pill: '#F97316',
+    pillText: '#140E0A',
+    glow: 'rgba(249, 115, 22, 0.26)',
+    border: 'rgba(249, 115, 22, 0.58)',
+    line: '#F97316',
+  },
+  emerald: {
+    pill: '#34D399',
+    pillText: '#0A1611',
+    glow: 'rgba(52, 211, 153, 0.24)',
+    border: 'rgba(52, 211, 153, 0.55)',
+    line: '#34D399',
+  },
 };
 
-function DishRow({ item, section, onOrderItem, darkCard = false }) {
-  return (
-    <button
-      type="button"
-      onClick={() => onOrderItem(item, section)}
-      className={`w-full group flex items-center gap-2.5 py-1.5 px-2 -mx-2 rounded-xl transition-all text-left cursor-pointer ${
-        darkCard ? 'hover:bg-white/10' : 'hover:bg-[#FFF7C2]'
-      }`}
-    >
-      {/* Optional Per-Dish Thumbnail Picture */}
-      {item.image && (
-        <img
-          src={item.image}
-          alt={item.name}
-          className="w-10 h-10 rounded-xl object-cover border border-black/15 shadow-sm shrink-0 group-hover:scale-105 transition-transform"
-        />
-      )}
-
-      {/* Dish Name + Stylish Prompt + Badge */}
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span
-            style={{ color: darkCard ? '#FFFFFF' : '#12100E' }}
-            className="font-serif-display font-extrabold text-[13px] sm:text-[14px] leading-tight tracking-tight"
-          >
-            {item.name}
-          </span>
-          {item.badge && (
-            <span
-              style={{
-                backgroundColor:
-                  item.badge === 'HOT' || item.badge === 'VIRAL'
-                    ? '#E1381F'
-                    : item.badge === 'CHEF' || item.badge === 'STAR'
-                    ? '#7C3AED'
-                    : '#FFE11A',
-                color:
-                  item.badge === 'HOT' ||
-                  item.badge === 'VIRAL' ||
-                  item.badge === 'CHEF' ||
-                  item.badge === 'STAR'
-                    ? '#FFFFFF'
-                    : '#111111',
-              }}
-              className="px-1.5 py-0.2 rounded-md text-[9px] font-extrabold uppercase tracking-wider leading-tight"
-            >
-              {item.badge}
-            </span>
-          )}
-        </div>
-
-        {item.prompt && (
-          <p
-            style={{ color: darkCard ? '#D6CFC5' : '#6B6258' }}
-            className="text-[11px] italic leading-snug line-clamp-1 mt-0.5"
-          >
-            {item.prompt}
-          </p>
-        )}
-      </div>
-
-      {/* Dotted Leader + Price + Hover Add Icon */}
-      <div className="flex items-center gap-1.5 shrink-0">
-        {item.price && (
-          <span
-            style={{
-              backgroundColor: darkCard ? '#FFE11A' : '#14110F',
-              color: darkCard ? '#111111' : '#FFE11A',
-            }}
-            className="tabular-nums px-2 py-0.5 rounded-lg font-extrabold text-[11px] sm:text-xs shadow-xs"
-          >
-            {item.price}
-          </span>
-        )}
-        <span className="opacity-0 group-hover:opacity-100 transition-opacity w-5 h-5 rounded-full bg-[#E1381F] text-white flex items-center justify-center">
-          <Plus className="w-3 h-3 stroke-[3]" />
-        </span>
-      </div>
-    </button>
-  );
-}
-
-function SectionCard({ section, onOrderItem, compact = false }) {
-  if (!section) return null;
-  const accent = ACCENT_STYLES[section.accent] || ACCENT_STYLES.yellow;
+function MenuCategoryCard({ section, index, onOrderItem }) {
+  const palette = ACCENT_PALETTE[section.accent] || ACCENT_PALETTE.yellow;
+  const num = String(index + 1).padStart(2, '0');
 
   return (
-    <div
+    <section
+      className="standby-section-card group rounded-3xl p-5 sm:p-6 flex flex-col justify-between backdrop-blur-md overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%)',
-        color: '#111111',
-        boxShadow: `0 10px 26px -10px ${accent.glow}, 0 4px 0 #111111`,
+        '--sec-glow': palette.glow,
+        '--sec-glow-border': palette.border,
       }}
-      className="relative rounded-2xl border-2 border-[#111111] overflow-hidden flex flex-col"
     >
-      {/* Subtle Top Decorative Strip */}
+      {/* Top Animated Accent Hairline */}
       <div
-        style={{ backgroundColor: accent.bg }}
-        className="h-1.5 w-full opacity-90"
+        className="absolute top-0 left-0 right-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-300"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${palette.line}, transparent)`,
+        }}
       />
 
-      {/* Header Ribbon + Section Graphic Photo */}
-      <div className="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2">
-        <div
-          style={{ backgroundColor: accent.bg, color: accent.text }}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl -rotate-1 border-2 border-[#111111] shadow-[2px_2px_0_#111111] font-serif-display font-extrabold text-xs sm:text-sm uppercase tracking-tight"
-        >
-          <Sparkles className="w-3 h-3 shrink-0" />
-          <span>{section.title}</span>
+      <div>
+        {/* Category Header */}
+        <div className="flex items-center justify-between gap-3 pb-4 mb-3 border-b border-white/10 group-hover:border-white/20 transition-colors">
+          <div className="flex items-center gap-3 min-w-0">
+            <span
+              className="tabular-nums text-[11px] font-bold tracking-widest px-2 py-0.5 rounded-md border border-white/15 text-[#A8A29E] group-hover:text-[#14100D] transition-colors duration-300"
+              style={{
+                backgroundColor: 'transparent',
+              }}
+            >
+              <span className="group-hover:hidden">{num}</span>
+              <span
+                className="hidden group-hover:inline font-extrabold"
+                style={{ color: palette.pill }}
+              >
+                {num}
+              </span>
+            </span>
+            <h3 className="font-serif-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-white group-hover:text-[#FFE135] transition-colors duration-300 truncate">
+              {section.title}
+            </h3>
+          </div>
+
+          <span
+            className="w-2 h-2 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-150"
+            style={{ backgroundColor: palette.pill }}
+          />
         </div>
 
-        {section.image && (
-          <img
-            src={section.image}
-            alt={section.title}
-            className={`${
-              compact ? 'w-13 h-11' : 'w-16 h-12'
-            } rounded-xl object-cover border-2 border-[#111111]/15 shadow-md shrink-0`}
-          />
-        )}
-      </div>
+        {/* Typographic Dish List — No Cluttered Pictures */}
+        <div className="space-y-1">
+          {(section.items || []).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onOrderItem(item, section)}
+              className="w-full group/row flex flex-col py-2 px-2.5 -mx-2.5 rounded-xl hover:bg-white/[0.06] transition-all duration-200 text-left cursor-pointer"
+            >
+              <div className="flex items-baseline justify-between gap-2 w-full">
+                {/* Dish Name + Optional Badge */}
+                <div className="flex items-center gap-2 min-w-0 transition-transform duration-200 group-hover/row:translate-x-1">
+                  <span className="font-serif-display font-bold text-[14px] sm:text-[15px] text-[#F8F4EE] group-hover/row:text-[#FFE135] transition-colors leading-snug">
+                    {item.name}
+                  </span>
+                  {item.badge && (
+                    <span
+                      style={{
+                        backgroundColor:
+                          item.badge === 'HOT' || item.badge === 'VIRAL'
+                            ? '#E1381F'
+                            : item.badge === 'CHEF' || item.badge === 'STAR'
+                            ? '#7C3AED'
+                            : 'rgba(255,225,53,0.18)',
+                        color:
+                          item.badge === 'HOT' ||
+                          item.badge === 'VIRAL' ||
+                          item.badge === 'CHEF' ||
+                          item.badge === 'STAR'
+                            ? '#FFFFFF'
+                            : '#FFE135',
+                      }}
+                      className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0"
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
 
-      {/* Dish Rows */}
-      <div className="px-3.5 pb-3.5 pt-0.5 space-y-1 flex-1 divide-y divide-[#111111]/8">
-        {(section.items || []).map((item) => (
-          <DishRow key={item.id} item={item} section={section} onOrderItem={onOrderItem} />
-        ))}
+                {/* Dotted Leader */}
+                <span className="flex-1 border-b border-dotted border-white/15 group-hover/row:border-[#FFE135]/45 mx-1.5 min-w-[16px] transition-colors" />
+
+                {/* Price + Subtle Hover Add Icon */}
+                <div className="flex items-center gap-2 shrink-0">
+                  {item.price ? (
+                    <span className="tabular-nums font-bold text-xs sm:text-sm text-[#FFE135] group-hover/row:text-white transition-colors">
+                      {item.price}
+                    </span>
+                  ) : (
+                    <span className="text-[11px] font-medium text-[#78716C] italic">—</span>
+                  )}
+                  <span className="w-5 h-5 rounded-full bg-white/5 group-hover/row:bg-[#E1381F] text-[#A8A29E] group-hover/row:text-white flex items-center justify-center transition-all duration-200 scale-90 group-hover/row:scale-100">
+                    <Plus className="w-3 h-3 stroke-[2.5]" />
+                  </span>
+                </div>
+              </div>
+
+              {/* Stylish Subtle Culinary Prompt */}
+              {item.prompt && (
+                <p className="text-[11px] text-[#9B9187] group-hover/row:text-[#D6CFC5] italic leading-snug mt-0.5 transition-all duration-200 group-hover/row:translate-x-1">
+                  {item.prompt}
+                </p>
+              )}
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -156,404 +169,238 @@ export default function StandbyMenu({
   onOpenCart,
   cartCount,
 }) {
-  const [isStandbyFullscreen, setIsStandbyFullscreen] = useState(false);
-
-  const getSection = (id) => (standbyMenu.sections || []).find((s) => s.id === id);
-
-  const coreIds = new Set([
-    'sandwichs-wraps',
-    'burgers',
-    'nuggets',
-    'specialites',
-    'paninis-samosas',
-    'waffles',
-    'frites',
-    'plats',
-    'lb-noodles',
-    'snacks',
-    'crepes-roules',
-    'boissons-chaudes',
-    'boissons-froides',
-    'smoothies',
-    'ice-cream',
-  ]);
-  const extraSections = (standbyMenu.sections || []).filter((s) => !coreIds.has(s.id));
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const qrImageSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=${encodeURIComponent(
     standbyMenu.qrUrl || 'https://candznine-ai.github.io/lunchbox-marketplace/'
   )}`;
 
+  const sections = standbyMenu.sections || [];
+  const combos = standbyMenu.combos || [];
+
   return (
     <div
       className={
-        isStandbyFullscreen
-          ? 'fixed inset-0 z-50 overflow-y-auto bg-[#080706] p-2 sm:p-4'
-          : 'w-full px-3 sm:px-6 lg:px-10 xl:px-14 py-6 sm:py-8'
+        isFullscreen
+          ? 'fixed inset-0 z-50 overflow-y-auto bg-[#0B0908] text-white'
+          : 'relative w-full min-h-screen bg-[#0B0908] text-white overflow-hidden'
       }
     >
-      {/* Top Action Strip */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE11A] keep-dark-ink text-[#111111] text-xs font-extrabold uppercase tracking-wider shadow-sm">
-            <Flame className="w-3.5 h-3.5 fill-current" /> Standby Menu • Live Board
-          </span>
-          <span className="text-xs text-[#9B9187] hidden sm:inline">
-            Cliquez sur un plat ou combo pour commander directement.
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={onOpenAdminStandby}
-            className="px-4 py-2 rounded-full bg-[#E1381F] hover:bg-[#C92F19] text-white text-xs font-bold flex items-center gap-1.5 shadow-md cursor-pointer"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>Éditer le Standby Menu</span>
-          </button>
-
-          <button
-            onClick={() => window.print()}
-            className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold items-center gap-1.5 cursor-pointer"
-          >
-            <Printer className="w-3.5 h-3.5" />
-            <span>Imprimer</span>
-          </button>
-
-          <button
-            onClick={() => setIsStandbyFullscreen((f) => !f)}
-            className="px-3.5 py-2 rounded-full bg-[#FFE11A] keep-dark-ink text-[#111111] text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
-          >
-            {isStandbyFullscreen ? (
-              <>
-                <Minimize2 className="w-3.5 h-3.5" /> Quitter Plein Écran
-              </>
-            ) : (
-              <>
-                <Maximize2 className="w-3.5 h-3.5" /> Mode Écran TV
-              </>
-            )}
-          </button>
-
-          {isStandbyFullscreen && (
-            <button
-              onClick={onOpenCart}
-              className="px-3.5 py-2 rounded-full bg-[#1C1917] text-[#FFE11A] border border-[#FFE11A]/40 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" /> Panier ({cartCount})
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* =====================================================================
-          ENHANCED 1-TO-1 GRAPHIC STANDBY MENU BOARD
-         ===================================================================== */}
-      <div
-        style={{
-          backgroundColor: '#0B0908',
-          backgroundImage:
-            'radial-gradient(circle at 18% 12%, rgba(255,225,26,0.12), transparent 36%), radial-gradient(circle at 82% 85%, rgba(124,58,237,0.16), transparent 40%)',
-        }}
-        className="w-full rounded-3xl overflow-hidden border-2 border-[#FFE11A]/75 shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
-      >
-        {/* Top Street-Food Checkered Graphic Accent Bar */}
+      {/* Bespoke Atmospheric Wok-Ember Background (Pure Creative Backdrop) */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <img
+          src="./images/hero-wok-grill.jpg"
+          alt=""
+          className="w-full h-full object-cover opacity-[0.16] scale-105 blur-[1px]"
+        />
         <div
-          className="h-2.5 w-full"
+          className="absolute inset-0"
           style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, #FFE11A 0 18px, #111111 18px 36px)',
+            background:
+              'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(225, 56, 31, 0.16), transparent 65%), radial-gradient(ellipse 65% 45% at 85% 90%, rgba(255, 225, 53, 0.11), transparent 60%), linear-gradient(180deg, rgba(11,9,8,0.86) 0%, rgba(11,9,8,0.95) 55%, rgba(11,9,8,0.98) 100%)',
           }}
         />
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* ================= COLUMN 1 (LEFT GRAPHIC SIDEBAR: LOGO + HERO + COMBOS) ================= */}
-          <div
-            style={{
-              background:
-                'linear-gradient(160deg, #FFE11A 0%, #FFC800 50%, #14110F 50.4%, #14110F 55%, #FFE11A 55.4%, #FFD000 100%)',
-            }}
-            className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between gap-5 relative border-b-2 lg:border-b-0 lg:border-r-2 border-[#FFE11A]"
-          >
-            {/* Brand Header + Petite Restauration */}
-            <div className="flex flex-col items-center text-center space-y-2.5">
-              <div
-                style={{ backgroundColor: '#FFFFFF' }}
-                className="px-6 py-3 rounded-3xl shadow-[0_10px_25px_rgba(0,0,0,0.2)] border-2 border-[#111111]"
-              >
-                <img
-                  src="./images/lunchbox-logo-dark.png"
-                  alt="LUNCH BOX Ready To Go"
-                  className="h-20 sm:h-24 w-auto object-contain mx-auto"
-                />
-              </div>
+      {/* Main Single-Page Liquid Content */}
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-12 space-y-12">
+        {/* Top Utility Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFE135]">
+            <Flame className="w-3.5 h-3.5 text-[#E1381F] fill-current" />
+            <span>Standby Menu • Édition Complète</span>
+          </div>
 
-              <span
-                style={{ backgroundColor: '#111111', color: '#FFE11A' }}
-                className="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-full font-serif-display font-extrabold text-xs sm:text-sm uppercase tracking-widest -rotate-1 border-2 border-[#FFE11A] shadow-lg"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                {standbyMenu.subtitleBadge || 'PETITE RESTAURATION'}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={onOpenAdminStandby}
+              className="px-4 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFE135]" />
+              <span>Éditer le menu</span>
+            </button>
 
-            {/* Editable Hero Platter Visual with Graphic Caption */}
-            <div className="relative rounded-2xl overflow-hidden border-3 border-[#111111] shadow-[0_14px_30px_rgba(0,0,0,0.45)] aspect-[16/10] bg-[#111111] group">
-              <img
-                src={standbyMenu.heroImage || './images/wraps-burger.jpg'}
-                alt="Lunch Box Signature Platter"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              {standbyMenu.heroCaption && (
-                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-[#FFE11A] text-[#111111] font-extrabold text-[11px] uppercase tracking-wider shadow">
-                    {standbyMenu.heroCaption}
-                  </span>
-                </div>
+            <button
+              onClick={() => window.print()}
+              className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>Imprimer</span>
+            </button>
+
+            <button
+              onClick={() => setIsFullscreen((f) => !f)}
+              className="px-4 py-2 rounded-full bg-[#FFE135] keep-dark-ink text-[#14100D] text-xs font-extrabold flex items-center gap-1.5 hover:brightness-105 transition-all cursor-pointer"
+            >
+              {isFullscreen ? (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5" /> Quitter TV
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5" /> Mode Écran TV
+                </>
               )}
-            </div>
+            </button>
 
-            {/* FORMULES MIDI (COMBOS) */}
-            <div className="space-y-3.5 pt-1">
-              <div className="text-center">
-                <span
-                  style={{ backgroundColor: '#111111', color: '#FFE11A' }}
-                  className="inline-block px-5 py-1.5 rounded-2xl border-2 border-[#FFE11A] shadow-[4px_4px_0_rgba(0,0,0,0.45)] font-serif-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight -rotate-1"
-                >
-                  {standbyMenu.combosTitle || 'FORMULES MIDI (COMBOS)'}
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {(standbyMenu.combos || []).map((combo) => (
-                  <button
-                    key={combo.id}
-                    type="button"
-                    onClick={() =>
-                      onOrderItem(
-                        {
-                          id: combo.id,
-                          name: combo.description
-                            ? `${combo.label} — ${combo.description}`
-                            : combo.label,
-                          price: combo.price,
-                          image: combo.image,
-                        },
-                        { title: 'FORMULES MIDI', image: combo.image || './images/wraps-burger.jpg' }
-                      )
-                    }
-                    style={{ backgroundColor: '#FFFFFF', color: '#111111' }}
-                    className="w-full group relative pt-5 pb-3.5 px-3.5 rounded-2xl border-3 border-[#111111] shadow-[4px_4px_0_#111111] text-left hover:bg-[#FFFDF0] transition-all hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    <span
-                      style={{ backgroundColor: '#FFE11A', color: '#111111' }}
-                      className="absolute -top-3 left-3 px-3 py-0.5 rounded-xl border-2 border-[#111111] font-serif-display font-extrabold text-xs uppercase -rotate-2 shadow-xs"
-                    >
-                      {combo.label}
-                    </span>
-
-                    <div className="flex items-center gap-3">
-                      {combo.image && (
-                        <img
-                          src={combo.image}
-                          alt={combo.label}
-                          className="w-13 h-13 rounded-xl object-cover border border-[#111111]/20 shrink-0"
-                        />
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <p
-                          style={{ color: combo.description ? '#111111' : '#9CA3AF' }}
-                          className="font-serif-display font-extrabold text-xs sm:text-sm leading-snug"
-                        >
-                          {combo.description || 'Personnalisez ce combo dans Admin → Standby Menu'}
-                        </p>
-                      </div>
-                      {combo.price && (
-                        <span
-                          style={{ backgroundColor: '#111111', color: '#FFE11A' }}
-                          className="tabular-nums px-2.5 py-1 rounded-xl font-extrabold text-xs shrink-0"
-                        >
-                          {combo.price}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* ================= COLUMN 2 (MIDDLE GRAPHIC BOARD) ================= */}
-          <div className="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between gap-3.5 border-b-2 lg:border-b-0 lg:border-r-2 border-[#FFE11A]/60">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <div className="sm:col-span-7">
-                <SectionCard section={getSection('sandwichs-wraps')} onOrderItem={onOrderItem} />
-              </div>
-              <div className="sm:col-span-5 flex flex-col gap-3">
-                <SectionCard section={getSection('burgers')} onOrderItem={onOrderItem} compact />
-                <SectionCard section={getSection('nuggets')} onOrderItem={onOrderItem} compact />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              <div className="sm:col-span-5 flex flex-col gap-3">
-                <SectionCard section={getSection('specialites')} onOrderItem={onOrderItem} compact />
-                <SectionCard section={getSection('waffles')} onOrderItem={onOrderItem} compact />
-                <SectionCard section={getSection('frites')} onOrderItem={onOrderItem} compact />
-              </div>
-              <div className="sm:col-span-7 flex flex-col gap-3">
-                <SectionCard section={getSection('paninis-samosas')} onOrderItem={onOrderItem} />
-                <SectionCard section={getSection('plats')} onOrderItem={onOrderItem} />
-              </div>
-            </div>
-
-            {/* LB NOODLES Dark Signature Spotlight Card */}
-            {getSection('lb-noodles') && (
-              <div
-                style={{
-                  background: 'linear-gradient(135deg, #1E142B 0%, #120D18 100%)',
-                  boxShadow: '0 10px 30px rgba(124,58,237,0.35)',
-                }}
-                className="rounded-2xl border-2 border-[#A78BFA] p-4 flex items-center justify-between gap-4"
+            {isFullscreen && (
+              <button
+                onClick={onOpenCart}
+                className="px-4 py-2 rounded-full bg-[#E1381F] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
-                <div className="flex-1 space-y-2">
-                  <div
-                    style={{ backgroundColor: '#7C3AED', color: '#FFFFFF' }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl -rotate-2 border-2 border-white/25 font-serif-display font-extrabold text-sm uppercase shadow"
-                  >
-                    <Flame className="w-3.5 h-3.5 text-[#FFE11A] fill-current" />
-                    {getSection('lb-noodles').title}
-                  </div>
-                  <div className="space-y-1">
-                    {getSection('lb-noodles').items.map((item) => (
-                      <DishRow
-                        key={item.id}
-                        item={item}
-                        section={getSection('lb-noodles')}
-                        onOrderItem={onOrderItem}
-                        darkCard
-                      />
-                    ))}
-                  </div>
-                </div>
-                {getSection('lb-noodles').image && (
-                  <img
-                    src={getSection('lb-noodles').image}
-                    alt="LB Noodles"
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-[#FFE11A] shadow-xl shrink-0"
-                  />
-                )}
-              </div>
+                <ShoppingBag className="w-3.5 h-3.5" /> Panier ({cartCount})
+              </button>
             )}
-          </div>
-
-          {/* ================= COLUMN 3 (RIGHT GRAPHIC BOARD) ================= */}
-          <div className="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between gap-3.5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <SectionCard section={getSection('snacks')} onOrderItem={onOrderItem} compact />
-              <SectionCard section={getSection('crepes-roules')} onOrderItem={onOrderItem} compact />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <SectionCard section={getSection('boissons-chaudes')} onOrderItem={onOrderItem} compact />
-              <SectionCard section={getSection('boissons-froides')} onOrderItem={onOrderItem} compact />
-            </div>
-
-            {/* SMOOTHIES Signature Vibrant Spotlight Card */}
-            {getSection('smoothies') && (
-              <div
-                style={{
-                  background: 'linear-gradient(135deg, #FFE11A 0%, #FFB800 100%)',
-                  color: '#111111',
-                }}
-                className="rounded-2xl border-2 border-[#111111] p-4 flex items-center justify-between gap-3 shadow-[0_10px_28px_rgba(255,225,26,0.28)]"
-              >
-                <div className="flex-1 space-y-2">
-                  <div
-                    style={{ backgroundColor: '#7C3AED', color: '#FFFFFF' }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl -rotate-2 border-2 border-[#111111] shadow-[2px_2px_0_#111111] font-serif-display font-extrabold text-sm uppercase"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-[#FFE11A]" />
-                    {getSection('smoothies').title}
-                  </div>
-                  <div className="space-y-1">
-                    {getSection('smoothies').items.map((item) => (
-                      <DishRow
-                        key={item.id}
-                        item={item}
-                        section={getSection('smoothies')}
-                        onOrderItem={onOrderItem}
-                      />
-                    ))}
-                  </div>
-                </div>
-                {getSection('smoothies').image && (
-                  <img
-                    src={getSection('smoothies').image}
-                    alt="LB Smoothies"
-                    className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-[#111111] shadow-lg shrink-0"
-                  />
-                )}
-              </div>
-            )}
-
-            {/* ICE CREAM + SCAN & DISCOVER QR */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <SectionCard section={getSection('ice-cream')} onOrderItem={onOrderItem} compact />
-
-              <div
-                style={{
-                  background: 'linear-gradient(135deg, #FFE11A 0%, #FFD000 100%)',
-                  color: '#111111',
-                }}
-                className="rounded-2xl border-2 border-[#111111] p-3.5 flex items-center justify-between gap-3 shadow-lg"
-              >
-                <div className="space-y-1.5">
-                  <span
-                    style={{ backgroundColor: '#111111', color: '#FFE11A' }}
-                    className="inline-block px-2.5 py-0.5 rounded-lg font-serif-display font-extrabold text-[11px] uppercase tracking-wide"
-                  >
-                    {standbyMenu.qrTitle || 'SCAN & DISCOVER'}
-                  </span>
-                  <p style={{ color: '#111111' }} className="text-[11px] font-bold leading-snug">
-                    Scannez pour commander en 30s sur mobile
-                  </p>
-                </div>
-                <div
-                  style={{ backgroundColor: '#FFFFFF' }}
-                  className="p-1.5 rounded-xl border-2 border-[#111111] shadow shrink-0"
-                >
-                  <img
-                    src={qrImageSrc}
-                    alt="QR Code Lunchbox"
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Extra custom sections added by owner from Admin */}
-            {extraSections.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {extraSections.map((sec) => (
-                  <SectionCard key={sec.id} section={sec} onOrderItem={onOrderItem} compact />
-                ))}
-              </div>
-            )}
-
-            {/* Poster Bottom Tagline + Transparent Logo */}
-            <div className="pt-2.5 border-t border-white/15 flex items-center justify-between gap-3">
-              <p className="font-serif-display italic font-bold text-sm sm:text-base text-[#FFE11A]">
-                {standbyMenu.footerTagline || 'Des plats savoureux pour tous les goûts !'}
-              </p>
-              <img
-                src="./images/lunchbox-logo-light.png"
-                alt="LUNCH BOX"
-                className="h-9 w-auto object-contain shrink-0"
-              />
-            </div>
           </div>
         </div>
+
+        {/* ================= EDITORIAL MASTHEAD ================= */}
+        <header className="text-center max-w-4xl mx-auto space-y-5 py-2">
+          <img
+            src="./images/lunchbox-logo-light.png"
+            alt="LUNCH BOX Ready To Go"
+            className="h-20 sm:h-24 w-auto object-contain mx-auto drop-shadow-[0_8px_28px_rgba(255,225,53,0.18)]"
+          />
+
+          <div className="flex items-center justify-center gap-4">
+            <span className="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#FFE135]/60" />
+            <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#FFE135]">
+              {standbyMenu.subtitleBadge || 'PETITE RESTAURATION'}
+            </span>
+            <span className="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#FFE135]/60" />
+          </div>
+
+          <h1 className="font-serif-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white">
+            La Carte <span className="italic text-[#FFE135]">Standby</span>
+          </h1>
+
+          <p className="text-sm sm:text-base text-[#C7BEB4] max-w-xl mx-auto leading-relaxed">
+            {standbyMenu.footerTagline || 'Des plats savoureux pour tous les goûts !'} Touchez
+            n’importe quel plat ou formule pour l’ajouter instantanément à votre panier WhatsApp.
+          </p>
+        </header>
+
+        {/* ================= SIGNATURE FORMULES MIDI (3 COMBOS) ================= */}
+        <section className="space-y-5">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFE135]">
+                <Sparkles className="w-3.5 h-3.5" /> Sélection du Chef
+              </span>
+              <h2 className="font-serif-display font-extrabold text-2xl sm:text-3xl text-white mt-1">
+                {standbyMenu.combosTitle || 'FORMULES MIDI (COMBOS)'}
+              </h2>
+            </div>
+            <span className="text-xs text-[#9B9187]">Cliquez sur une formule pour commander</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {combos.map((combo, idx) => (
+              <button
+                key={combo.id}
+                type="button"
+                onClick={() =>
+                  onOrderItem(
+                    {
+                      id: combo.id,
+                      name: combo.description
+                        ? `${combo.label} — ${combo.description}`
+                        : combo.label,
+                      price: combo.price,
+                    },
+                    { title: 'FORMULES MIDI' }
+                  )
+                }
+                className="standby-combo-card group rounded-3xl p-6 text-left flex flex-col justify-between gap-5 cursor-pointer"
+              >
+                {/* Decorative Large Watermark Number */}
+                <span className="pointer-events-none absolute -top-3 right-5 font-serif-display font-extrabold text-7xl text-white/[0.04] group-hover:text-[#FFE135]/[0.1] transition-colors duration-300 select-none">
+                  0{idx + 1}
+                </span>
+
+                <div className="space-y-3 relative">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-[#FFE135] keep-dark-ink text-[#14100D] text-[11px] font-extrabold uppercase tracking-wider">
+                      {combo.label}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-[#9B9187] group-hover:text-[#FFE135] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </div>
+
+                  <p className="font-serif-display font-bold text-lg sm:text-xl text-white leading-snug group-hover:text-[#FFF4B8] transition-colors">
+                    {combo.description || 'Personnalisez cette formule dans Admin → Standby Menu'}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9B9187] group-hover:text-white transition-colors">
+                    Ajouter au panier
+                  </span>
+                  {combo.price ? (
+                    <span className="tabular-nums font-extrabold text-lg text-[#FFE135]">
+                      {combo.price} FCFA
+                    </span>
+                  ) : (
+                    <span className="text-xs text-[#78716C] italic">Prix à définir</span>
+                  )}
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= ALL MENU CATEGORIES — TYPOGRAPHIC BENTO GRID ================= */}
+        <section className="space-y-5">
+          <div className="flex items-center gap-4">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9B9187] shrink-0">
+              Toutes les catégories ({sections.length})
+            </span>
+            <div className="h-px flex-1 bg-white/10" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {sections.map((section, idx) => (
+              <MenuCategoryCard
+                key={section.id}
+                section={section}
+                index={idx}
+                onOrderItem={onOrderItem}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* ================= CLOSING SCAN & DISCOVER BAR ================= */}
+        <footer className="standby-section-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+            <img
+              src="./images/lunchbox-logo-light.png"
+              alt="LUNCH BOX"
+              className="h-14 w-auto object-contain shrink-0"
+            />
+            <div className="sm:border-l sm:border-white/15 sm:pl-5 space-y-1">
+              <p className="font-serif-display italic font-bold text-xl sm:text-2xl text-[#FFE135]">
+                {standbyMenu.footerTagline || 'Des plats savoureux pour tous les goûts !'}
+              </p>
+              <p className="text-xs text-[#A8A29E]">
+                Commande instantanée sur WhatsApp • Livraison & À emporter
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+            <div className="text-right space-y-0.5">
+              <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#FFE135] keep-dark-ink text-[#14100D] text-[10px] font-extrabold uppercase tracking-wider">
+                {standbyMenu.qrTitle || 'SCAN & DISCOVER'}
+              </span>
+              <p className="text-[11px] text-[#C7BEB4] max-w-[140px]">
+                Scannez pour ouvrir le menu sur téléphone
+              </p>
+            </div>
+            <div className="p-1.5 rounded-xl bg-white shrink-0">
+              <img src={qrImageSrc} alt="QR Code Lunchbox" className="w-16 h-16 object-contain" />
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );
