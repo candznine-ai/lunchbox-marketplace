@@ -174,15 +174,33 @@ export default function App() {
     [items]
   );
 
+  const normalizeText = (str) =>
+    String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/œ/g, 'oe');
+
   const matchesSearch = (item) => {
     if (!searchQuery.trim()) return true;
-    const q = searchQuery.toLowerCase();
-    return (
-      item.name.toLowerCase().includes(q) ||
-      (item.description || '').toLowerCase().includes(q) ||
-      (item.contains || []).some((c) => c.toLowerCase().includes(q))
+    const q = normalizeText(searchQuery.trim());
+    const haystack = normalizeText(
+      [
+        item.name,
+        item.description,
+        item.category,
+        item.badge,
+        ...(item.contains || []),
+        ...(item.variants || []).map((v) => v.label),
+      ].join(' ')
     );
+    return haystack.includes(q);
   };
+
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    return publishedItems.filter(matchesSearch);
+  }, [publishedItems, searchQuery]);
 
   const readyAll = useMemo(
     () => publishedItems.filter((i) => i.section === 'ready-to-go'),
@@ -341,10 +359,16 @@ export default function App() {
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         isSearchDocked={isSearchDocked}
-        onSearchSubmit={() =>
-          menuRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }
-        resultCount={readyItems.length + heavyItems.length}
+        searchResults={searchResults}
+        onSelectSearchItem={(it) => setSelectedItem(it)}
+        onQuickAddSearchItem={quickAdd}
+        onSearchSubmit={() => {
+          setActiveSection('all');
+          setReadyCategory('all');
+          setHeavyCategory('all');
+          menuRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }}
+        resultCount={searchResults.length}
         cartCount={cartCount}
         cartSubtotal={cartSubtotal}
         onOpenCart={() => setCartOpen(true)}
@@ -359,10 +383,16 @@ export default function App() {
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
             isSearchDocked={isSearchDocked}
-            onSearchSubmit={() =>
-              menuRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-            }
-            resultCount={readyItems.length + heavyItems.length}
+            searchResults={searchResults}
+            onSelectSearchItem={(it) => setSelectedItem(it)}
+            onQuickAddSearchItem={quickAdd}
+            onSearchSubmit={() => {
+              setActiveSection('all');
+              setReadyCategory('all');
+              setHeavyCategory('all');
+              menuRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            resultCount={searchResults.length}
             settings={settings}
             activeSection={activeSection}
             onSelectSection={handleSelectSection}

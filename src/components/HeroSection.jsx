@@ -1,11 +1,15 @@
 import React from 'react';
 import { Search, Clock, ArrowRight, Flame, Zap, X } from 'lucide-react';
 import { ParallaxImage, Reveal } from './ScrollEffects';
+import SearchResultsDropdown from './SearchResultsDropdown';
 
 export default function HeroSection({
   searchQuery,
   setSearchQuery,
   isSearchDocked = false,
+  searchResults = [],
+  onSelectSearchItem,
+  onQuickAddSearchItem,
   onSearchSubmit,
   resultCount,
   settings,
@@ -15,7 +19,7 @@ export default function HeroSection({
   heavyCount,
 }) {
   return (
-    <section className="relative bg-[#14100D] text-white overflow-hidden">
+    <section className="relative bg-[#14100D] text-white overflow-x-clip">
       {/* Full-Bleed Sizzling Asian Wok Fire & Charcoal Grill Background with Smooth Parallax */}
       <div className="absolute inset-0">
         <ParallaxImage
@@ -104,6 +108,19 @@ export default function HeroSection({
                 >
                   <Clock className="w-3 h-3" /> {settings.estimatedDelivery}
                 </span>
+              )}
+
+              {/* Instant Live Search Results Dropdown (Hero) */}
+              {!isSearchDocked && searchQuery && (
+                <SearchResultsDropdown
+                  query={searchQuery}
+                  results={searchResults}
+                  currency={settings.currency}
+                  onSelectItem={onSelectSearchItem}
+                  onQuickAdd={onQuickAddSearchItem}
+                  onJumpToGrid={() => onSearchSubmit && onSearchSubmit()}
+                  onClear={() => setSearchQuery('')}
+                />
               )}
             </div>
           </form>
