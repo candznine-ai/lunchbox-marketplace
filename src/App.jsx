@@ -10,10 +10,12 @@ import {
 import { SECTIONS, CATEGORIES, INITIAL_MENU_ITEMS, DEFAULT_SETTINGS } from './data/initialData';
 import { INITIAL_STANDBY_MENU } from './data/standbyMenuData';
 import { INITIAL_REVIEWS, DEFAULT_REVIEWS_CONFIG } from './data/reviewsData';
+import { INITIAL_DAILY_BANNERS } from './data/dailyBannersData';
 import { formatPrice } from './utils/format';
 import { recordVisit } from './utils/analytics';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import DailyBanners from './components/DailyBanners';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
@@ -30,6 +32,7 @@ const STORAGE_KEYS = {
   standby: 'lunchbox_standby_menu_v2',
   reviews: 'lunchbox_reviews_v1',
   reviewsConfig: 'lunchbox_reviews_config_v1',
+  dailyBanners: 'lunchbox_daily_banners_v1',
 };
 
 function loadFromStorage(key, fallback) {
@@ -59,6 +62,9 @@ export default function App() {
   );
   const [reviewsConfig] = useState(() =>
     loadFromStorage(STORAGE_KEYS.reviewsConfig, DEFAULT_REVIEWS_CONFIG)
+  );
+  const [dailyBanners] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.dailyBanners, INITIAL_DAILY_BANNERS)
   );
 
   const [activeSection, setActiveSection] = useState('all'); // 'all' | 'ready-to-go' | 'heavy-food'
@@ -325,6 +331,25 @@ export default function App() {
             onSelectSection={handleSelectSection}
             readyCount={readyAll.length}
             heavyCount={heavyAll.length}
+          />
+
+          {/* FRONT SPOTLIGHT BANNERS: TODAY'S SPECIAL & TODAY'S DISCOUNT */}
+          <DailyBanners
+            banners={dailyBanners}
+            currency={settings.currency}
+            onOrderSpecial={(special) =>
+              addToCart({
+                item: {
+                  id: 'daily-special',
+                  name: special.title,
+                  image: special.image || './images/lunchbox-rice.jpg',
+                  price: Number(special.price) || 0,
+                },
+                unitPrice: Number(special.price) || 0,
+                quantity: 1,
+              })
+            }
+            onExploreDiscount={() => handleSelectSection('heavy-food')}
           />
 
           {/* Main Two-Part Liquid Full-Width Marketplace */}
