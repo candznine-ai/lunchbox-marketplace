@@ -242,7 +242,7 @@ export const INITIAL_STANDBY_MENU = {
       id: 'plats',
       title: 'PLATS',
       accent: 'yellow',
-      image: './images/lunchbox-rice.jpg',
+      image: './images/banner-heavy-food.jpg',
       items: [
         {
           id: 'pl-1',
@@ -298,7 +298,7 @@ export const INITIAL_STANDBY_MENU = {
       id: 'lb-noodles',
       title: 'LB NOODLES',
       accent: 'purple',
-      image: './images/lb-noodles.jpg',
+      image: './images/hero-wok-grill.jpg',
       items: [
         {
           id: 'nd-1',

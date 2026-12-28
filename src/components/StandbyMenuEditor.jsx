@@ -317,15 +317,27 @@ export default function StandbyMenuEditor({
           </div>
         </div>
 
-        <div className="pt-2 border-t border-[#E8E2D6]">
-          <label className="block text-[11px] font-semibold text-[#78716C] mb-2">
-            Photo Principale (colonne jaune gauche)
-          </label>
-          <InlinePhotoControl
-            value={standbyMenu.heroImage}
-            onChange={(url) => updateField('heroImage', url)}
-            label="Photo Principale"
-          />
+        <div className="pt-2 border-t border-[#E8E2D6] grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-[11px] font-semibold text-[#78716C] mb-2">
+              Image de fond de la page Standby Menu
+            </label>
+            <InlinePhotoControl
+              value={standbyMenu.backdropImage || './images/banner-heavy-food.jpg'}
+              onChange={(url) => updateField('backdropImage', url)}
+              label="Fond Standby Menu"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-[#78716C] mb-2">
+              Photo Principale
+            </label>
+            <InlinePhotoControl
+              value={standbyMenu.heroImage}
+              onChange={(url) => updateField('heroImage', url)}
+              label="Photo Principale"
+            />
+          </div>
         </div>
       </div>
 

@@ -15,29 +15,29 @@ const ACCENT_PALETTE = {
   yellow: {
     pill: '#FFE135',
     pillText: '#14100D',
-    glow: 'rgba(255, 225, 53, 0.24)',
-    border: 'rgba(255, 225, 53, 0.55)',
+    glow: 'rgba(255, 225, 53, 0.26)',
+    border: 'rgba(255, 225, 53, 0.6)',
     line: '#FFE135',
   },
   purple: {
     pill: '#A78BFA',
     pillText: '#140E21',
-    glow: 'rgba(167, 139, 250, 0.26)',
-    border: 'rgba(167, 139, 250, 0.58)',
+    glow: 'rgba(167, 139, 250, 0.28)',
+    border: 'rgba(167, 139, 250, 0.6)',
     line: '#A78BFA',
   },
   crimson: {
     pill: '#F97316',
     pillText: '#140E0A',
-    glow: 'rgba(249, 115, 22, 0.26)',
-    border: 'rgba(249, 115, 22, 0.58)',
+    glow: 'rgba(249, 115, 22, 0.28)',
+    border: 'rgba(249, 115, 22, 0.6)',
     line: '#F97316',
   },
   emerald: {
     pill: '#34D399',
     pillText: '#0A1611',
-    glow: 'rgba(52, 211, 153, 0.24)',
-    border: 'rgba(52, 211, 153, 0.55)',
+    glow: 'rgba(52, 211, 153, 0.26)',
+    border: 'rgba(52, 211, 153, 0.6)',
     line: '#34D399',
   },
 };
@@ -45,118 +45,121 @@ const ACCENT_PALETTE = {
 function MenuCategoryCard({ section, index, onOrderItem }) {
   const palette = ACCENT_PALETTE[section.accent] || ACCENT_PALETTE.yellow;
   const num = String(index + 1).padStart(2, '0');
+  const cardPhoto = section.image || './images/hero-wok-grill.jpg';
 
   return (
     <section
-      className="standby-section-card group rounded-3xl p-5 sm:p-6 flex flex-col justify-between backdrop-blur-md overflow-hidden"
+      className="standby-section-card group rounded-3xl flex flex-col justify-between backdrop-blur-md overflow-hidden"
       style={{
         '--sec-glow': palette.glow,
         '--sec-glow-border': palette.border,
       }}
     >
-      {/* Top Animated Accent Hairline */}
-      <div
-        className="absolute top-0 left-0 right-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-300"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${palette.line}, transparent)`,
-        }}
-      />
+      {/* Top Juicy Food Photo Header with Smooth Hover Zoom */}
+      <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-[#14100D]">
+        <img
+          src={cardPhoto}
+          alt={section.title}
+          loading="lazy"
+          className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
+        />
+        {/* Smoky gradient melting seamlessly into the obsidian card body */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#130F0C] via-[#130F0C]/55 to-black/20" />
 
-      <div>
-        {/* Category Header */}
-        <div className="flex items-center justify-between gap-3 pb-4 mb-3 border-b border-white/10 group-hover:border-white/20 transition-colors">
-          <div className="flex items-center gap-3 min-w-0">
-            <span
-              className="tabular-nums text-[11px] font-bold tracking-widest px-2 py-0.5 rounded-md border border-white/15 text-[#A8A29E] group-hover:text-[#14100D] transition-colors duration-300"
-              style={{
-                backgroundColor: 'transparent',
-              }}
-            >
-              <span className="group-hover:hidden">{num}</span>
-              <span
-                className="hidden group-hover:inline font-extrabold"
-                style={{ color: palette.pill }}
-              >
-                {num}
-              </span>
-            </span>
-            <h3 className="font-serif-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-white group-hover:text-[#FFE135] transition-colors duration-300 truncate">
-              {section.title}
-            </h3>
-          </div>
+        {/* Top Animated Accent Hairline */}
+        <div
+          className="absolute top-0 left-0 right-0 h-[2.5px] opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${palette.line}, transparent)`,
+          }}
+        />
 
+        {/* Floating Section Number Badge */}
+        <div className="absolute top-3 left-3.5 flex items-center gap-2">
           <span
-            className="w-2 h-2 rounded-full shrink-0 transition-transform duration-300 group-hover:scale-150"
+            style={{ backgroundColor: palette.pill, color: palette.pillText }}
+            className="tabular-nums px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-widest shadow-md"
+          >
+            {num}
+          </span>
+        </div>
+
+        {/* Category Title Floating Cleanly Over Bottom of Photo */}
+        <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
+          <h3 className="font-serif-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-white group-hover:text-[#FFE135] transition-colors duration-300 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            {section.title}
+          </h3>
+          <span
+            className="w-2.5 h-2.5 rounded-full shrink-0 mb-1.5 transition-transform duration-300 group-hover:scale-150 shadow"
             style={{ backgroundColor: palette.pill }}
           />
         </div>
+      </div>
 
-        {/* Typographic Dish List — No Cluttered Pictures */}
-        <div className="space-y-1">
-          {(section.items || []).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onOrderItem(item, section)}
-              className="w-full group/row flex flex-col py-2 px-2.5 -mx-2.5 rounded-xl hover:bg-white/[0.06] transition-all duration-200 text-left cursor-pointer"
-            >
-              <div className="flex items-baseline justify-between gap-2 w-full">
-                {/* Dish Name + Optional Badge */}
-                <div className="flex items-center gap-2 min-w-0 transition-transform duration-200 group-hover/row:translate-x-1">
-                  <span className="font-serif-display font-bold text-[14px] sm:text-[15px] text-[#F8F4EE] group-hover/row:text-[#FFE135] transition-colors leading-snug">
-                    {item.name}
+      {/* Dish List Body */}
+      <div className="p-4 sm:p-5 pt-3 flex-1 space-y-1">
+        {(section.items || []).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onOrderItem(item, section)}
+            className="w-full group/row flex flex-col py-2 px-2.5 -mx-2.5 rounded-xl hover:bg-white/[0.07] transition-all duration-200 text-left cursor-pointer"
+          >
+            <div className="flex items-baseline justify-between gap-2 w-full">
+              {/* Dish Name + Optional Badge */}
+              <div className="flex items-center gap-2 min-w-0 transition-transform duration-200 group-hover/row:translate-x-1">
+                <span className="font-serif-display font-bold text-[14px] sm:text-[15px] text-[#F8F4EE] group-hover/row:text-[#FFE135] transition-colors leading-snug">
+                  {item.name}
+                </span>
+                {item.badge && (
+                  <span
+                    style={{
+                      backgroundColor:
+                        item.badge === 'HOT' || item.badge === 'VIRAL'
+                          ? '#E1381F'
+                          : item.badge === 'CHEF' || item.badge === 'STAR'
+                          ? '#7C3AED'
+                          : 'rgba(255,225,53,0.18)',
+                      color:
+                        item.badge === 'HOT' ||
+                        item.badge === 'VIRAL' ||
+                        item.badge === 'CHEF' ||
+                        item.badge === 'STAR'
+                          ? '#FFFFFF'
+                          : '#FFE135',
+                    }}
+                    className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0"
+                  >
+                    {item.badge}
                   </span>
-                  {item.badge && (
-                    <span
-                      style={{
-                        backgroundColor:
-                          item.badge === 'HOT' || item.badge === 'VIRAL'
-                            ? '#E1381F'
-                            : item.badge === 'CHEF' || item.badge === 'STAR'
-                            ? '#7C3AED'
-                            : 'rgba(255,225,53,0.18)',
-                        color:
-                          item.badge === 'HOT' ||
-                          item.badge === 'VIRAL' ||
-                          item.badge === 'CHEF' ||
-                          item.badge === 'STAR'
-                            ? '#FFFFFF'
-                            : '#FFE135',
-                      }}
-                      className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider shrink-0"
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </div>
-
-                {/* Dotted Leader */}
-                <span className="flex-1 border-b border-dotted border-white/15 group-hover/row:border-[#FFE135]/45 mx-1.5 min-w-[16px] transition-colors" />
-
-                {/* Price + Subtle Hover Add Icon */}
-                <div className="flex items-center gap-2 shrink-0">
-                  {item.price ? (
-                    <span className="tabular-nums font-bold text-xs sm:text-sm text-[#FFE135] group-hover/row:text-white transition-colors">
-                      {item.price}
-                    </span>
-                  ) : (
-                    <span className="text-[11px] font-medium text-[#78716C] italic">—</span>
-                  )}
-                  <span className="w-5 h-5 rounded-full bg-white/5 group-hover/row:bg-[#E1381F] text-[#A8A29E] group-hover/row:text-white flex items-center justify-center transition-all duration-200 scale-90 group-hover/row:scale-100">
-                    <Plus className="w-3 h-3 stroke-[2.5]" />
-                  </span>
-                </div>
+                )}
               </div>
 
-              {/* Stylish Subtle Culinary Prompt */}
-              {item.prompt && (
-                <p className="text-[11px] text-[#9B9187] group-hover/row:text-[#D6CFC5] italic leading-snug mt-0.5 transition-all duration-200 group-hover/row:translate-x-1">
-                  {item.prompt}
-                </p>
-              )}
-            </button>
-          ))}
-        </div>
+              {/* Dotted Leader */}
+              <span className="flex-1 border-b border-dotted border-white/15 group-hover/row:border-[#FFE135]/50 mx-1.5 min-w-[14px] transition-colors" />
+
+              {/* Price + Hover Add Icon */}
+              <div className="flex items-center gap-2 shrink-0">
+                {item.price ? (
+                  <span className="tabular-nums font-bold text-xs sm:text-sm text-[#FFE135] group-hover/row:text-white transition-colors">
+                    {item.price}
+                  </span>
+                ) : (
+                  <span className="text-[11px] font-medium text-[#78716C] italic">—</span>
+                )}
+                <span className="w-5 h-5 rounded-full bg-white/8 group-hover/row:bg-[#E1381F] text-[#A8A29E] group-hover/row:text-white flex items-center justify-center transition-all duration-200 scale-90 group-hover/row:scale-100">
+                  <Plus className="w-3 h-3 stroke-[2.5]" />
+                </span>
+              </div>
+            </div>
+
+            {item.prompt && (
+              <p className="text-[11px] text-[#9B9187] group-hover/row:text-[#D6CFC5] italic leading-snug mt-0.5 transition-all duration-200 group-hover/row:translate-x-1">
+                {item.prompt}
+              </p>
+            )}
+          </button>
+        ))}
       </div>
     </section>
   );
@@ -186,18 +189,18 @@ export default function StandbyMenu({
           : 'relative w-full min-h-screen bg-[#0B0908] text-white overflow-hidden'
       }
     >
-      {/* Bespoke Atmospheric Wok-Ember Background (Pure Creative Backdrop) */}
+      {/* Bespoke Atmospheric Asian Charcoal Grill & Steaming Wok Backdrop */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <img
-          src="./images/hero-wok-grill.jpg"
+          src={standbyMenu.backdropImage || './images/banner-heavy-food.jpg'}
           alt=""
-          className="w-full h-full object-cover opacity-[0.16] scale-105 blur-[1px]"
+          className="w-full h-full object-cover opacity-[0.28] scale-105"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(225, 56, 31, 0.16), transparent 65%), radial-gradient(ellipse 65% 45% at 85% 90%, rgba(255, 225, 53, 0.11), transparent 60%), linear-gradient(180deg, rgba(11,9,8,0.86) 0%, rgba(11,9,8,0.95) 55%, rgba(11,9,8,0.98) 100%)',
+              'radial-gradient(ellipse 85% 55% at 50% 0%, rgba(225, 56, 31, 0.22), transparent 65%), radial-gradient(ellipse 70% 50% at 85% 92%, rgba(255, 225, 53, 0.14), transparent 60%), linear-gradient(180deg, rgba(11,9,8,0.72) 0%, rgba(11,9,8,0.88) 45%, rgba(11,9,8,0.95) 100%)',
           }}
         />
       </div>
@@ -206,7 +209,7 @@ export default function StandbyMenu({
       <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-12 space-y-12">
         {/* Top Utility Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFE135]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FFE135]">
             <Flame className="w-3.5 h-3.5 text-[#E1381F] fill-current" />
             <span>Standby Menu • Édition Complète</span>
           </div>
@@ -214,7 +217,7 @@ export default function StandbyMenu({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={onOpenAdminStandby}
-              className="px-4 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-full bg-black/50 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFE135]" />
               <span>Éditer le menu</span>
@@ -222,7 +225,7 @@ export default function StandbyMenu({
 
             <button
               onClick={() => window.print()}
-              className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white items-center gap-1.5 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-black/50 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-semibold text-white items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Imprimer</span>
@@ -259,28 +262,28 @@ export default function StandbyMenu({
           <img
             src="./images/lunchbox-logo-light.png"
             alt="LUNCH BOX Ready To Go"
-            className="h-20 sm:h-24 w-auto object-contain mx-auto drop-shadow-[0_8px_28px_rgba(255,225,53,0.18)]"
+            className="h-20 sm:h-24 w-auto object-contain mx-auto drop-shadow-[0_10px_30px_rgba(255,225,53,0.22)]"
           />
 
           <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#FFE135]/60" />
+            <span className="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-[#FFE135]/70" />
             <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#FFE135]">
               {standbyMenu.subtitleBadge || 'PETITE RESTAURATION'}
             </span>
-            <span className="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#FFE135]/60" />
+            <span className="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-[#FFE135]/70" />
           </div>
 
-          <h1 className="font-serif-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white">
+          <h1 className="font-serif-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white drop-shadow">
             La Carte <span className="italic text-[#FFE135]">Standby</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#C7BEB4] max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-[#E2D9CE] max-w-xl mx-auto leading-relaxed">
             {standbyMenu.footerTagline || 'Des plats savoureux pour tous les goûts !'} Touchez
             n’importe quel plat ou formule pour l’ajouter instantanément à votre panier WhatsApp.
           </p>
         </header>
 
-        {/* ================= SIGNATURE FORMULES MIDI (3 COMBOS) ================= */}
+        {/* ================= SIGNATURE FORMULES MIDI (3 COMBOS WITH JUICY PHOTOS) ================= */}
         <section className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -291,7 +294,7 @@ export default function StandbyMenu({
                 {standbyMenu.combosTitle || 'FORMULES MIDI (COMBOS)'}
               </h2>
             </div>
-            <span className="text-xs text-[#9B9187]">Cliquez sur une formule pour commander</span>
+            <span className="text-xs text-[#C7BEB4]">Cliquez sur une formule pour commander</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -307,57 +310,68 @@ export default function StandbyMenu({
                         ? `${combo.label} — ${combo.description}`
                         : combo.label,
                       price: combo.price,
+                      image: combo.image,
                     },
-                    { title: 'FORMULES MIDI' }
+                    { title: 'FORMULES MIDI', image: combo.image || './images/wraps-burger.jpg' }
                   )
                 }
-                className="standby-combo-card group rounded-3xl p-6 text-left flex flex-col justify-between gap-5 cursor-pointer"
+                className="standby-combo-card group rounded-3xl text-left flex flex-col justify-between cursor-pointer"
               >
-                {/* Decorative Large Watermark Number */}
-                <span className="pointer-events-none absolute -top-3 right-5 font-serif-display font-extrabold text-7xl text-white/[0.04] group-hover:text-[#FFE135]/[0.1] transition-colors duration-300 select-none">
-                  0{idx + 1}
-                </span>
-
-                <div className="space-y-3 relative">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#FFE135] keep-dark-ink text-[#14100D] text-[11px] font-extrabold uppercase tracking-wider">
+                {/* Juicy Combo Photo Strip */}
+                <div className="relative h-36 w-full overflow-hidden bg-[#14100D]">
+                  <img
+                    src={combo.image || './images/wraps-burger.jpg'}
+                    alt={combo.label}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#16110D] via-[#16110D]/40 to-transparent" />
+                  <div className="absolute top-3 left-4 right-4 flex items-center justify-between">
+                    <span className="px-3 py-1 rounded-full bg-[#FFE135] keep-dark-ink text-[#14100D] text-[11px] font-extrabold uppercase tracking-wider shadow-md">
                       {combo.label}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#9B9187] group-hover:text-[#FFE135] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <span className="w-7 h-7 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-[#FFE135] group-hover:text-[#14100D] transition-colors">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
                   </div>
-
-                  <p className="font-serif-display font-bold text-lg sm:text-xl text-white leading-snug group-hover:text-[#FFF4B8] transition-colors">
-                    {combo.description || 'Personnalisez cette formule dans Admin → Standby Menu'}
-                  </p>
+                  <span className="pointer-events-none absolute bottom-1 right-4 font-serif-display font-extrabold text-5xl text-white/15 group-hover:text-[#FFE135]/30 transition-colors">
+                    0{idx + 1}
+                  </span>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9B9187] group-hover:text-white transition-colors">
-                    Ajouter au panier
-                  </span>
-                  {combo.price ? (
-                    <span className="tabular-nums font-extrabold text-lg text-[#FFE135]">
-                      {combo.price} FCFA
+                {/* Combo Copy & Price */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <p className="font-serif-display font-bold text-base sm:text-lg text-white leading-snug group-hover:text-[#FFF4B8] transition-colors">
+                    {combo.description || 'Personnalisez cette formule dans Admin → Standby Menu'}
+                  </p>
+
+                  <div className="pt-3.5 border-t border-white/10 flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9B9187] group-hover:text-white transition-colors">
+                      Ajouter au panier
                     </span>
-                  ) : (
-                    <span className="text-xs text-[#78716C] italic">Prix à définir</span>
-                  )}
+                    {combo.price ? (
+                      <span className="tabular-nums font-extrabold text-lg text-[#FFE135]">
+                        {combo.price} FCFA
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[#78716C] italic">Prix à définir</span>
+                    )}
+                  </div>
                 </div>
               </button>
             ))}
           </div>
         </section>
 
-        {/* ================= ALL MENU CATEGORIES — TYPOGRAPHIC BENTO GRID ================= */}
+        {/* ================= ALL MENU CATEGORIES — JUICY PHOTO CARDS GRID ================= */}
         <section className="space-y-5">
           <div className="flex items-center gap-4">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9B9187] shrink-0">
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C7BEB4] shrink-0">
               Toutes les catégories ({sections.length})
             </span>
-            <div className="h-px flex-1 bg-white/10" />
+            <div className="h-px flex-1 bg-white/15" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {sections.map((section, idx) => (
               <MenuCategoryCard
                 key={section.id}
