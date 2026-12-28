@@ -71,11 +71,36 @@ export default function App() {
   const [readyCategory, setReadyCategory] = useState('all');
   const [heavyCategory, setHeavyCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isSearchDocked, setIsSearchDocked] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState('');
 
   const menuRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (view !== 'store') {
+        setIsSearchDocked(false);
+        return;
+      }
+      const anchor = document.getElementById('hero-search-anchor');
+      if (anchor) {
+        const rect = anchor.getBoundingClientRect();
+        // Mutually exclusive switch: as soon as hero search hits the header zone, hide hero search and show 3D docked search
+        setIsSearchDocked(rect.top < 108);
+      } else {
+        setIsSearchDocked(false);
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [view]);
 
   useEffect(() => {
     const label =
@@ -313,6 +338,13 @@ export default function App() {
         setView={setView}
         activeSection={activeSection}
         onSelectSection={handleSelectSection}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        isSearchDocked={isSearchDocked}
+        onSearchSubmit={() =>
+          menuRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+        resultCount={readyItems.length + heavyItems.length}
         cartCount={cartCount}
         cartSubtotal={cartSubtotal}
         onOpenCart={() => setCartOpen(true)}
@@ -326,6 +358,11 @@ export default function App() {
           <HeroSection
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
+            isSearchDocked={isSearchDocked}
+            onSearchSubmit={() =>
+              menuRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+            resultCount={readyItems.length + heavyItems.length}
             settings={settings}
             activeSection={activeSection}
             onSelectSection={handleSelectSection}

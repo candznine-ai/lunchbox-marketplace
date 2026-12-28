@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, UtensilsCrossed, Sun, Moon, LayoutGrid } from 'lucide-react';
+import { ShoppingBag, UtensilsCrossed, Sun, Moon, LayoutGrid, Search, X } from 'lucide-react';
 import { formatPrice } from '../utils/format';
 import { ScrollProgressBar } from './ScrollEffects';
 
@@ -8,6 +8,11 @@ export default function Navbar({
   setView,
   activeSection,
   onSelectSection,
+  searchQuery = '',
+  setSearchQuery,
+  isSearchDocked = false,
+  onSearchSubmit,
+  resultCount = 0,
   cartCount,
   cartSubtotal,
   onOpenCart,
@@ -150,6 +155,49 @@ export default function Navbar({
         </div>
       </div>
       <ScrollProgressBar />
+
+      {/* 3D Floating Search Bar Docked Under Header When Scrolling */}
+      {view === 'store' && setSearchQuery && (
+        <div className="search-dock-stage pointer-events-none fixed left-0 right-0 top-[68px] sm:top-[84px] z-30 flex justify-center px-4">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (onSearchSubmit) onSearchSubmit();
+            }}
+            className={`search-dock-3d w-full max-w-xl rounded-2xl bg-[#181310]/92 backdrop-blur-xl px-3.5 py-2 flex items-center gap-2.5 ${
+              isSearchDocked ? 'is-docked' : ''
+            }`}
+          >
+            <Search className="w-4 h-4 text-[#FFE135] shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Rechercher un plat, wrap, noodles, smoothie..."
+              style={{ color: '#FFFFFF' }}
+              className="flex-1 bg-transparent text-xs sm:text-sm font-medium placeholder:text-[#A8A29E] focus:outline-none min-w-0"
+            />
+            {searchQuery && (
+              <>
+                <span
+                  style={{ backgroundColor: '#FFE135', color: '#14100D' }}
+                  className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0"
+                >
+                  {resultCount} plat{resultCount > 1 ? 's' : ''}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Effacer la recherche"
+                  className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
+          </form>
+        </div>
+      )}
     </header>
   );
 }

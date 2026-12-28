@@ -1,10 +1,13 @@
 import React from 'react';
-import { Search, Clock, ArrowRight, Flame, Zap } from 'lucide-react';
+import { Search, Clock, ArrowRight, Flame, Zap, X } from 'lucide-react';
 import { ParallaxImage, Reveal } from './ScrollEffects';
 
 export default function HeroSection({
   searchQuery,
   setSearchQuery,
+  isSearchDocked = false,
+  onSearchSubmit,
+  resultCount,
   settings,
   activeSection,
   onSelectSection,
@@ -52,31 +55,58 @@ export default function HeroSection({
             fondants et des bouchées croustillantes prêtes à emporter.
           </p>
 
-          {/* Search Input */}
-          <div className="pt-1 max-w-xl">
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#A8A29E] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          {/* Fixed High-Contrast Search Input (disappears smoothly the instant 3D header search docks) */}
+          <form
+            id="hero-search-anchor"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (onSearchSubmit) onSearchSubmit();
+            }}
+            className={`pt-1 max-w-xl transition-all duration-200 ${
+              isSearchDocked
+                ? 'opacity-0 scale-95 pointer-events-none select-none'
+                : 'opacity-100 scale-100'
+            }`}
+          >
+            <div className="relative group">
+              <Search className="w-4 h-4 text-[#FFE135] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Envie de LB Noodles, Lunch Box Riz, Wrap, Corn Dog, Smoothie..."
-                className="w-full pl-11 pr-24 py-3.5 rounded-2xl bg-white text-[#171310] placeholder:text-[#78716C] text-sm font-medium shadow-xl focus:outline-none focus:ring-2 focus:ring-[#FBBF24]"
+                placeholder="Rechercher LB Noodles, Lunch Box Riz, Wrap, Smoothie..."
+                style={{ backgroundColor: 'rgba(20, 16, 13, 0.88)', color: '#FFFFFF' }}
+                className="w-full pl-11 pr-28 py-3.5 rounded-2xl border border-white/20 focus:border-[#FFE135] placeholder:text-[#A8A29E] text-sm font-medium shadow-2xl backdrop-blur-md focus:outline-none transition-colors"
               />
               {searchQuery ? (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-xl bg-[#171310] text-white text-xs font-semibold cursor-pointer"
-                >
-                  Effacer
-                </button>
+                <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onSearchSubmit && onSearchSubmit()}
+                    style={{ backgroundColor: '#FFE135', color: '#14100D' }}
+                    className="px-2.5 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer"
+                  >
+                    {resultCount} plat{resultCount > 1 ? 's' : ''}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Effacer"
+                    className="w-7 h-7 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               ) : (
-                <span className="hidden sm:inline-flex items-center gap-1 absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-xl bg-[#FEF3C7] text-[#92400E] text-[11px] font-bold">
+                <span
+                  style={{ backgroundColor: 'rgba(255, 225, 53, 0.16)', color: '#FFE135' }}
+                  className="hidden sm:inline-flex items-center gap-1 absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-xl border border-[#FFE135]/30 text-[11px] font-bold"
+                >
                   <Clock className="w-3 h-3" /> {settings.estimatedDelivery}
                 </span>
               )}
             </div>
-          </div>
+          </form>
         </Reveal>
 
         {/* Two-Part Visual Food Selector Cards */}
