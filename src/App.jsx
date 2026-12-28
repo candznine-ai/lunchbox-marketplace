@@ -9,6 +9,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { SECTIONS, CATEGORIES, INITIAL_MENU_ITEMS, DEFAULT_SETTINGS } from './data/initialData';
+import { INITIAL_STANDBY_MENU } from './data/standbyMenuData';
 import { formatPrice } from './utils/format';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -16,6 +17,7 @@ import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import AdminPanel from './components/AdminPanel';
+import StandbyMenu from './components/StandbyMenu';
 import { Reveal, ParallaxImage, ScrollToTopButton } from './components/ScrollEffects';
 
 const STORAGE_KEYS = {
@@ -24,6 +26,7 @@ const STORAGE_KEYS = {
   orders: 'lunchbox_orders_v2',
   cart: 'lunchbox_cart_v2',
   theme: 'lunchbox_theme_v1',
+  standby: 'lunchbox_standby_menu_v1',
 };
 
 function loadFromStorage(key, fallback) {
@@ -36,10 +39,14 @@ function loadFromStorage(key, fallback) {
 }
 
 export default function App() {
-  const [view, setView] = useState('store'); // 'store' | 'admin'
+  const [view, setView] = useState('store'); // 'store' | 'standby' | 'admin'
+  const [adminInitialTab, setAdminInitialTab] = useState('menu');
   // Always land in Dark Mode on every visit, while keeping the Bright Mode toggle available during the session
   const [theme, setTheme] = useState('dark');
   const [items, setItems] = useState(() => loadFromStorage(STORAGE_KEYS.items, INITIAL_MENU_ITEMS));
+  const [standbyMenu, setStandbyMenu] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.standby, INITIAL_STANDBY_MENU)
+  );
   const [settings, setSettings] = useState(() =>
     loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
   );
@@ -88,6 +95,12 @@ export default function App() {
       localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
     } catch {}
   }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.standby, JSON.stringify(standbyMenu));
+    } catch {}
+  }, [standbyMenu]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -186,6 +199,21 @@ export default function App() {
 
   const quickAdd = (item) => {
     addToCart({ item, unitPrice: item.price, quantity: 1 });
+  };
+
+  const handleOrderFromStandby = (standbyItem, section) => {
+    const raw = String(standbyItem.price || '').split('/')[0].replace(/[^\d]/g, '');
+    const numericPrice = Number(raw) || 0;
+    addToCart({
+      item: {
+        id: `standby-${standbyItem.id}`,
+        name: standbyItem.name,
+        image: section?.image || './images/wraps-burger.jpg',
+        price: numericPrice,
+      },
+      unitPrice: numericPrice,
+      quantity: 1,
+    });
   };
 
   const updateCartQty = (cartKey, newQty) => {
@@ -576,6 +604,19 @@ export default function App() {
             </div>
           </footer>
         </>
+      ) : view === 'standby' ? (
+        <main className="flex-1 w-full">
+          <StandbyMenu
+            standbyMenu={standbyMenu}
+            onOrderItem={handleOrderFromStandby}
+            onOpenAdminStandby={() => {
+              setAdminInitialTab('standby');
+              setView('admin');
+            }}
+            onOpenCart={() => setCartOpen(true)}
+            cartCount={cartCount}
+          />
+        </main>
       ) : (
         <AdminPanel
           items={items}
@@ -598,11 +639,16 @@ export default function App() {
             if (data.settings) setSettings({ ...DEFAULT_SETTINGS, ...data.settings });
           }}
           theme={theme}
+          standbyMenu={standbyMenu}
+          onUpdateStandbyMenu={setStandbyMenu}
+          onResetStandbyMenu={() => setStandbyMenu(INITIAL_STANDBY_MENU)}
+          onOpenStandbyView={() => setView('standby')}
+          initialTab={adminInitialTab}
         />
       )}
 
       {/* Subtle Floating Cart Pill when Cart > 0 (Safe-area aware for iPhone notch/home bar) */}
-      {view === 'store' && cartCount > 0 && !cartOpen && (
+      {(view === 'store' || view === 'standby') && cartCount > 0 && !cartOpen && (
         <div className="fixed bottom-0 left-0 right-0 sm:bottom-5 sm:left-auto sm:right-6 sm:w-auto z-30 flex justify-center px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-0 pointer-events-none">
           <button
             onClick={() => setCartOpen(true)}

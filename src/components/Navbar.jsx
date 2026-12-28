@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, SlidersHorizontal, UtensilsCrossed, Sun, Moon } from 'lucide-react';
+import { ShoppingBag, SlidersHorizontal, UtensilsCrossed, Sun, Moon, LayoutGrid } from 'lucide-react';
 import { formatPrice } from '../utils/format';
 import { ScrollProgressBar } from './ScrollEffects';
 
@@ -56,18 +56,21 @@ export default function Navbar({
         </button>
 
         {/* Center Still Navigation (No moving ticker) */}
-        {view === 'store' && (
-          <nav className="hidden md:flex items-center gap-1 bg-white/8 p-1 rounded-full border border-white/10">
+        {(view === 'store' || view === 'standby') && (
+          <nav className="hidden lg:flex items-center gap-1 bg-white/8 p-1 rounded-full border border-white/10">
             {[
               { id: 'all', label: 'Toute la Carte' },
               { id: 'ready-to-go', label: '01 · Ready To Go' },
               { id: 'heavy-food', label: '02 · Heavy Food' },
             ].map((nav) => {
-              const active = activeSection === nav.id;
+              const active = view === 'store' && activeSection === nav.id;
               return (
                 <button
                   key={nav.id}
-                  onClick={() => onSelectSection(nav.id)}
+                  onClick={() => {
+                    setView('store');
+                    onSelectSection(nav.id);
+                  }}
                   className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                     active
                       ? 'bg-[#E1381F] text-white shadow-sm'
@@ -78,6 +81,17 @@ export default function Navbar({
                 </button>
               );
             })}
+            <button
+              onClick={() => setView('standby')}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all flex items-center gap-1.5 cursor-pointer ${
+                view === 'standby'
+                  ? 'bg-[#FFE135] keep-dark-ink text-[#171310] shadow-sm'
+                  : 'text-[#FFE135] hover:bg-white/10'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>Standby Menu</span>
+            </button>
           </nav>
         )}
 
@@ -93,12 +107,12 @@ export default function Navbar({
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Store / Admin Switcher */}
+          {/* Store / Standby / Admin Switcher */}
           <div className="flex items-center bg-white/8 p-1 rounded-full border border-white/10">
             <button
               onClick={() => setView('store')}
               style={view === 'store' ? { backgroundColor: '#FAF8F4', color: '#171310' } : undefined}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 view === 'store' ? '' : 'text-[#D6CFC5] hover:text-white'
               }`}
             >
@@ -106,8 +120,18 @@ export default function Navbar({
               <span className="hidden sm:inline">Menu</span>
             </button>
             <button
+              onClick={() => setView('standby')}
+              style={view === 'standby' ? { backgroundColor: '#FFE135', color: '#171310' } : undefined}
+              className={`lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                view === 'standby' ? '' : 'text-[#FFE135] hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span className="hidden xs:inline">Standby</span>
+            </button>
+            <button
               onClick={() => setView('admin')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 view === 'admin'
                   ? 'bg-[#FFE135] keep-dark-ink text-[#171310]'
                   : 'text-[#D6CFC5] hover:text-white'
@@ -124,7 +148,7 @@ export default function Navbar({
           </div>
 
           {/* Cart Button */}
-          {view === 'store' && (
+          {(view === 'store' || view === 'standby') && (
             <button
               onClick={onOpenCart}
               className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-[#E1381F] hover:bg-[#C92F19] text-white text-xs font-semibold transition-colors shadow-md cursor-pointer"

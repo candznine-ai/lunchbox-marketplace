@@ -17,9 +17,11 @@ import {
   ExternalLink,
   Zap,
   Flame,
+  LayoutGrid,
 } from 'lucide-react';
 import { formatPrice, getWhatsAppUrl } from '../utils/format';
 import AdminItemModal from './AdminItemModal';
+import StandbyMenuEditor from './StandbyMenuEditor';
 
 export default function AdminPanel({
   items,
@@ -34,8 +36,13 @@ export default function AdminPanel({
   onResetMenu,
   onImportMenu,
   theme,
+  standbyMenu,
+  onUpdateStandbyMenu,
+  onResetStandbyMenu,
+  onOpenStandbyView,
+  initialTab = 'menu',
 }) {
-  const [activeTab, setActiveTab] = useState('menu');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [statusFilter, setStatusFilter] = useState('all');
   const [sectionFilter, setSectionFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -159,6 +166,7 @@ export default function AdminPanel({
       <div className="flex flex-wrap gap-2 border-b border-[#E8E2D6] pb-4">
         {[
           { id: 'menu', label: `Carte & Brouillons (${items.length})`, icon: UtensilsCrossed },
+          { id: 'standby', label: 'Standby Menu (1:1)', icon: LayoutGrid },
           { id: 'orders', label: `Commandes (${orders.length})`, icon: ClipboardList },
           { id: 'settings', label: 'WhatsApp & Livraison', icon: Settings },
         ].map((tab) => {
@@ -381,6 +389,16 @@ export default function AdminPanel({
             })}
           </div>
         </div>
+      )}
+
+      {/* ================= TAB: STANDBY MENU EDITOR ================= */}
+      {activeTab === 'standby' && (
+        <StandbyMenuEditor
+          standbyMenu={standbyMenu}
+          onUpdateStandbyMenu={onUpdateStandbyMenu}
+          onResetStandbyMenu={onResetStandbyMenu}
+          onOpenStandbyView={onOpenStandbyView}
+        />
       )}
 
       {/* ================= TAB 2: ORDERS ================= */}
