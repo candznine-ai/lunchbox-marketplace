@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { SECTIONS, CATEGORIES, INITIAL_MENU_ITEMS, DEFAULT_SETTINGS } from './data/initialData';
 import { INITIAL_STANDBY_MENU } from './data/standbyMenuData';
+import { INITIAL_REVIEWS, DEFAULT_REVIEWS_CONFIG } from './data/reviewsData';
 import { formatPrice } from './utils/format';
 import { recordVisit } from './utils/analytics';
 import Navbar from './components/Navbar';
@@ -17,6 +18,7 @@ import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import StandbyMenu from './components/StandbyMenu';
+import ReviewsSection from './components/ReviewsSection';
 import { Reveal, ParallaxImage, ScrollToTopButton } from './components/ScrollEffects';
 
 const STORAGE_KEYS = {
@@ -26,6 +28,8 @@ const STORAGE_KEYS = {
   cart: 'lunchbox_cart_v2',
   theme: 'lunchbox_theme_v1',
   standby: 'lunchbox_standby_menu_v2',
+  reviews: 'lunchbox_reviews_v1',
+  reviewsConfig: 'lunchbox_reviews_config_v1',
 };
 
 function loadFromStorage(key, fallback) {
@@ -50,6 +54,12 @@ export default function App() {
   );
   const [orders, setOrders] = useState(() => loadFromStorage(STORAGE_KEYS.orders, []));
   const [cart, setCart] = useState(() => loadFromStorage(STORAGE_KEYS.cart, []));
+  const [reviews, setReviews] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.reviews, INITIAL_REVIEWS)
+  );
+  const [reviewsConfig] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.reviewsConfig, DEFAULT_REVIEWS_CONFIG)
+  );
 
   const [activeSection, setActiveSection] = useState('all'); // 'all' | 'ready-to-go' | 'heavy-food'
   const [readyCategory, setReadyCategory] = useState('all');
@@ -111,6 +121,12 @@ export default function App() {
       localStorage.setItem(STORAGE_KEYS.standby, JSON.stringify(standbyMenu));
     } catch {}
   }, [standbyMenu]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(reviews));
+    } catch {}
+  }, [reviews]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -540,6 +556,13 @@ export default function App() {
               </section>
             )}
           </main>
+
+          {/* CUSTOMER REVIEWS SECTION (Bottom of website, controlled from Admin) */}
+          <ReviewsSection
+            reviews={reviews}
+            config={reviewsConfig}
+            onSubmitReview={(rev) => setReviews((prev) => [rev, ...prev])}
+          />
 
           {/* FULL-BLEED CLOSING SCROLL BANNER — WHATSAPP ORDER CALLOUT */}
           <section className="relative w-full h-72 sm:h-88 overflow-hidden bg-[#120D0A] border-t border-white/10 mt-6">
