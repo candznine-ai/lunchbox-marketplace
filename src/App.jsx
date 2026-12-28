@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
-  ShoppingBag,
   MessageCircle,
-  SlidersHorizontal,
   Clock,
   Check,
   Zap,
   Flame,
+  LayoutGrid,
 } from 'lucide-react';
 import { SECTIONS, CATEGORIES, INITIAL_MENU_ITEMS, DEFAULT_SETTINGS } from './data/initialData';
 import { INITIAL_STANDBY_MENU } from './data/standbyMenuData';
@@ -16,7 +15,6 @@ import HeroSection from './components/HeroSection';
 import ProductCard from './components/ProductCard';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
-import AdminPanel from './components/AdminPanel';
 import StandbyMenu from './components/StandbyMenu';
 import { Reveal, ParallaxImage, ScrollToTopButton } from './components/ScrollEffects';
 
@@ -39,15 +37,14 @@ function loadFromStorage(key, fallback) {
 }
 
 export default function App() {
-  const [view, setView] = useState('store'); // 'store' | 'standby' | 'admin'
-  const [adminInitialTab, setAdminInitialTab] = useState('menu');
+  const [view, setView] = useState('store'); // 'store' | 'standby' (Customer-Only Host)
   // Always land in Dark Mode on every visit, while keeping the Bright Mode toggle available during the session
   const [theme, setTheme] = useState('dark');
-  const [items, setItems] = useState(() => loadFromStorage(STORAGE_KEYS.items, INITIAL_MENU_ITEMS));
-  const [standbyMenu, setStandbyMenu] = useState(() =>
+  const [items] = useState(() => loadFromStorage(STORAGE_KEYS.items, INITIAL_MENU_ITEMS));
+  const [standbyMenu] = useState(() =>
     loadFromStorage(STORAGE_KEYS.standby, INITIAL_STANDBY_MENU)
   );
-  const [settings, setSettings] = useState(() =>
+  const [settings] = useState(() =>
     loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
   );
   const [orders, setOrders] = useState(() => loadFromStorage(STORAGE_KEYS.orders, []));
@@ -284,7 +281,6 @@ export default function App() {
         cartCount={cartCount}
         cartSubtotal={cartSubtotal}
         onOpenCart={() => setCartOpen(true)}
-        draftCount={draftCount}
         settings={settings}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
@@ -595,56 +591,24 @@ export default function App() {
                   <MessageCircle className="w-3.5 h-3.5" /> Commander sur WhatsApp
                 </button>
                 <button
-                  onClick={() => setView('admin')}
+                  onClick={() => setView('standby')}
                   className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[#FAF8F4] border border-white/15 font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5" /> Admin Studio
+                  <LayoutGrid className="w-3.5 h-3.5 text-[#FFE135]" /> Standby Menu
                 </button>
               </div>
             </div>
           </footer>
         </>
-      ) : view === 'standby' ? (
+      ) : (
         <main className="flex-1 w-full">
           <StandbyMenu
             standbyMenu={standbyMenu}
             onOrderItem={handleOrderFromStandby}
-            onOpenAdminStandby={() => {
-              setAdminInitialTab('standby');
-              setView('admin');
-            }}
             onOpenCart={() => setCartOpen(true)}
             cartCount={cartCount}
           />
         </main>
-      ) : (
-        <AdminPanel
-          items={items}
-          onSaveItem={handleSaveItem}
-          onDeleteItem={handleDeleteItem}
-          onToggleStatus={handleToggleStatus}
-          onDuplicateItem={handleDuplicateItem}
-          orders={orders}
-          onUpdateOrderStatus={(orderId, status) =>
-            setOrders((prev) => prev.map((o) => (o.id === orderId ? { ...o, status } : o)))
-          }
-          settings={settings}
-          onUpdateSettings={setSettings}
-          onResetMenu={() => {
-            setItems(INITIAL_MENU_ITEMS);
-            setSettings(DEFAULT_SETTINGS);
-          }}
-          onImportMenu={(data) => {
-            if (Array.isArray(data.items)) setItems(data.items);
-            if (data.settings) setSettings({ ...DEFAULT_SETTINGS, ...data.settings });
-          }}
-          theme={theme}
-          standbyMenu={standbyMenu}
-          onUpdateStandbyMenu={setStandbyMenu}
-          onResetStandbyMenu={() => setStandbyMenu(INITIAL_STANDBY_MENU)}
-          onOpenStandbyView={() => setView('standby')}
-          initialTab={adminInitialTab}
-        />
       )}
 
       {/* Subtle Floating Cart Pill when Cart > 0 (Safe-area aware for iPhone notch/home bar) */}

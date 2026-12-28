@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, SlidersHorizontal, UtensilsCrossed, Sun, Moon, LayoutGrid } from 'lucide-react';
+import { ShoppingBag, UtensilsCrossed, Sun, Moon, LayoutGrid } from 'lucide-react';
 import { formatPrice } from '../utils/format';
 import { ScrollProgressBar } from './ScrollEffects';
 
@@ -11,7 +11,6 @@ export default function Navbar({
   cartCount,
   cartSubtotal,
   onOpenCart,
-  draftCount,
   settings,
   theme,
   onToggleTheme,
@@ -107,8 +106,8 @@ export default function Navbar({
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Store / Standby / Admin Switcher */}
-          <div className="flex items-center bg-white/8 p-1 rounded-full border border-white/10">
+          {/* Store / Standby Switcher (Customer-only host) */}
+          <div className="flex items-center bg-white/8 p-1 rounded-full border border-white/10 lg:hidden">
             <button
               onClick={() => setView('store')}
               style={view === 'store' ? { backgroundColor: '#FAF8F4', color: '#171310' } : undefined}
@@ -122,34 +121,17 @@ export default function Navbar({
             <button
               onClick={() => setView('standby')}
               style={view === 'standby' ? { backgroundColor: '#FFE135', color: '#171310' } : undefined}
-              className={`lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 view === 'standby' ? '' : 'text-[#FFE135] hover:text-white'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
               <span className="hidden xs:inline">Standby</span>
             </button>
-            <button
-              onClick={() => setView('admin')}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                view === 'admin'
-                  ? 'bg-[#FFE135] keep-dark-ink text-[#171310]'
-                  : 'text-[#D6CFC5] hover:text-white'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Admin</span>
-              {draftCount > 0 && (
-                <span className="px-1.5 py-0.2 bg-[#E1381F] text-white text-[10px] font-bold rounded-full">
-                  {draftCount}
-                </span>
-              )}
-            </button>
           </div>
 
           {/* Cart Button */}
-          {(view === 'store' || view === 'standby') && (
-            <button
+          <button
               onClick={onOpenCart}
               className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-[#E1381F] hover:bg-[#C92F19] text-white text-xs font-semibold transition-colors shadow-md cursor-pointer"
             >
@@ -165,7 +147,6 @@ export default function Navbar({
                 {cartCount > 0 ? formatPrice(cartSubtotal, settings.currency) : 'Panier'}
               </span>
             </button>
-          )}
         </div>
       </div>
       <ScrollProgressBar />

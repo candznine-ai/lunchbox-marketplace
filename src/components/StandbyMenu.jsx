@@ -3,7 +3,6 @@ import {
   Maximize2,
   Minimize2,
   Plus,
-  SlidersHorizontal,
   ShoppingBag,
   Printer,
   Flame,
@@ -168,7 +167,6 @@ function MenuCategoryCard({ section, index, onOrderItem }) {
 export default function StandbyMenu({
   standbyMenu,
   onOrderItem,
-  onOpenAdminStandby,
   onOpenCart,
   cartCount,
 }) {
@@ -215,14 +213,6 @@ export default function StandbyMenu({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={onOpenAdminStandby}
-              className="px-4 py-2 rounded-full bg-black/50 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#FFE135]" />
-              <span>Éditer le menu</span>
-            </button>
-
             <button
               onClick={() => window.print()}
               className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-black/50 hover:bg-white/15 backdrop-blur-md border border-white/15 text-xs font-semibold text-white items-center gap-1.5 transition-colors cursor-pointer"
